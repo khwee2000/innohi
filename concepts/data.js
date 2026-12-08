@@ -6,7 +6,7 @@ window.QA={
   {k:'out',name:'외주용역',logo:'../innohi-logo.png',c:'#3182f6'}
  ],
  projects:[
-  {k:'jeju',cat:'dgu',name:'제주안부똑똑',c:'#448cff',tint:'#eaf2ff',img:'../img/art-jeju.png',open:3,hot:1},
+  {k:'jeju',cat:'dgu',name:'제주안부똑똑',c:'#f08a1c',tint:'#fff3e6',img:'../img/logo-dgu.svg',icon:1,open:3,hot:1},
   {k:'bandion',cat:'dgu',name:'반디온',c:'#1fa6bb',tint:'#e6f8fa',img:'../img/logo-kepco.svg',icon:1,open:1,hot:0},
   {k:'fish',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'../img/art-fish.png',open:0,hot:0},
   {k:'welfare',cat:'ssis',name:'복지 AI AGENT',c:'#0059a5',tint:'#e8f1fb',img:'../img/welfare-operator.png',open:2,hot:0},
