@@ -289,6 +289,9 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .cc,.sq{box-shadow:0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.12)}
 .sq:hover{box-shadow:0 4px 10px rgba(17,24,39,.08),0 18px 40px rgba(17,24,39,.16)}
 
+/* ---------- partner logo ---------- */
+.sqb .ptn{display:block;height:20px;width:auto;margin-bottom:8px}
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.hgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -373,11 +376,11 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 {
 const PJ=[
  {k:'jeju',cat:'dgu',name:'제주안부똑똑',c:'#448cff',tint:'#eaf2ff',img:'img/art-jeju.png'},
- {k:'bandion',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/logo-bandion.svg',logo:1},
+ {k:'bandion',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/logo-bandion.svg',logo:1,partner:'img/kepco-mcs.png',partnerAlt:'한전MCS'},
  {k:'fish',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/art-fish.png'},
  {k:'night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/logo-night.png',logo:1},
  {k:'golf',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/logo-golf.png',logo:1},
- {k:'welfare',cat:'ssis',name:'복지 AI AGENT',c:'#0059a5',tint:'#e8f1fb',img:'img/art-welfare.png'},
+ {k:'welfare',cat:'ssis',name:'복지 AI AGENT',c:'#0059a5',tint:'#e8f1fb',img:'img/logo-welfare.png',logo:1},
  {k:'lone',cat:'ssis',name:'고독사',c:'#e5484d',tint:'#fdeeee',img:'img/art-lone.png'},
  {k:'voice',cat:'ssis',name:'음성 QA',c:'#6b4fbb',tint:'#f0ebfb',img:'img/art-voice.png'}
 ];
@@ -436,7 +439,7 @@ const drawHome=()=>{
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
   const tiles=ps.map(p=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<button type="button" class="sq" data-k="${p.k}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb"><b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
+   return `<button type="button" class="sq" data-k="${p.k}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
   return `<section class="crow" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
