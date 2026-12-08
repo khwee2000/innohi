@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #home{background:#fff;min-height:100vh}
 .hhead{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
 .hhead .who{margin-left:auto;color:var(--mute);font-size:14px}
-.hwrap{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 56px}
+.hwrap{max-width:1320px;margin:0 auto;padding:clamp(32px,6vw,72px) max(3vw,16px) 56px}
 .hwrap h1{font-size:clamp(26px,2.8vw,32px);font-weight:800;letter-spacing:-.03em}
 .hwrap .hp{color:var(--mute);margin:4px 0 30px}
 .folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:end}
@@ -382,10 +382,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 <body>
 
 <section id="home">
- <header class="hhead">
-  <div class="logo"><img src="innohi-logo.png" alt="이노하이" width="125" height="26"><span>QA</span></div>
-  <span class="who" id="who"></span><span class="save" data-save>불러오는 중…</span>
- </header>
+ <span id="who" hidden></span>
  <div class="hwrap">
   <h1>이노하이 QA 관리 시트</h1>
   <p class="hp" id="hsum"></p>
@@ -479,7 +476,7 @@ const typing=e=>{const t=e.target;return t&&(t.isContentEditable||/^(INPUT|TEXTA
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 let items=[],sel='',stf='',svf='',q='',hq='',sortK='',sortD=1,editing=null,db=null,user=null,me='',names={},snap0=false,pendingOpen='';
-const setSave=(t,w)=>document.querySelectorAll('[data-save]').forEach(s=>{s.textContent=t;s.className='save'+(w?' warn':'')});
+const setSave=(t,w)=>{document.querySelectorAll('[data-save]').forEach(s=>{s.textContent=t;s.className='save'+(w?' warn':'')});if(w&&!$('home').hidden&&typeof toast==='function')toast(t)};
 const icon=p=>p.img?`<img class="${p.char?'char':''}${p.logo?' logo':''}" src="${p.img}" alt="">`:esc(p.name[0]);
 const icStyle=p=>`--c:${p.c};--tint:${p.tint}`;
 const of=k=>items.filter(i=>i.project===k);
