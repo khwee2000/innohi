@@ -382,6 +382,10 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .sqb{height:calc(24*var(--u));box-sizing:border-box;display:flex;align-items:center;padding:0 calc(7*var(--u));box-shadow:none;border-bottom:1px solid rgba(17,24,39,.05)}
 .sqb b{font-size:max(11px,calc(8*var(--u)));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sqb .ptn{position:absolute;left:calc(7*var(--u));top:calc(100% + 6*var(--u));margin:0;height:calc(11*var(--u));background:rgba(255,255,255,.85);border-radius:6px;padding:2px 5px}
+/* wide wordmark instead of art (반디온 → 한전MCS) */
+.sq.wide .sqt{left:0;right:0;top:calc(24*var(--u));bottom:calc(16*var(--u));display:flex;align-items:center;justify-content:center}
+.sq.wide .ic{width:calc(78*var(--u));height:auto;background:transparent;overflow:visible}
+.sq.wide .ic img{height:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -450,7 +454,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 {
 const PJ=[
  {k:'jeju',web:'https://dashddokddok.safe-hi.xyz',gh:'https://github.com/INNO-HI/jeju',cat:'dgu',name:'제주안부똑똑',c:'#448cff',tint:'#eaf2ff',img:'img/art-jeju.png'},
- {k:'bandion',web:'http://223.195.254.101/care/',gh:'https://github.com/INNO-HI/bandion-db-dashboard',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/art-bandion.png',partner:'img/kepco-mcs.png',partnerAlt:'한전MCS'},
+ {k:'bandion',web:'http://223.195.254.101/care/',gh:'https://github.com/INNO-HI/bandion-db-dashboard',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/kepco-mcs.png',wide:1},
  {k:'fish',web:'',gh:'https://github.com/INNO-HI/salmon-ras-2026',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/art-fish.png'},
  {k:'night',web:'https://apps.apple.com/kr/app/id6767172547',gh:'https://github.com/khwee2000/if-night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/logo-night.png',logo:1},
  {k:'golf',web:'https://golfgonggam.com',gh:'',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/logo-golf.png',logo:1},
@@ -516,7 +520,7 @@ const drawHome=()=>{
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
   const tiles=ps.map((p,ti)=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<div class="sq" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span>${lk(p)}</div>`}).join('');
+   return `<div class="sq${p.wide?' wide':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span>${lk(p)}</div>`}).join('');
   return `<section class="crow" style="--r:${ri}" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
