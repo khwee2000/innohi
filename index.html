@@ -281,6 +281,10 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .cc .cb b{font-size:15px}
 @media(max-width:760px){.sq .ic{width:72px;height:72px}.sq .n{font-size:22px}}
 
+/* ---------- app logos ---------- */
+.ic img.logo{mix-blend-mode:normal;filter:none;border-radius:22%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.sq .ic img.logo{width:72%;height:72%;margin:10%}
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.hgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -367,8 +371,8 @@ const PJ=[
  {k:'jeju',cat:'dgu',name:'제주안부똑똑',c:'#448cff',tint:'#eaf2ff',img:'img/art-jeju.png'},
  {k:'bandion',cat:'dgu',name:'반디온',c:'#d99a00',tint:'#fff8e1',img:'img/art-bandion.png'},
  {k:'fish',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/art-fish.png'},
- {k:'night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/art-night.png'},
- {k:'golf',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/art-golf.png'},
+ {k:'night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/logo-night.png',logo:1},
+ {k:'golf',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/logo-golf.png',logo:1},
  {k:'welfare',cat:'ssis',name:'복지 AI AGENT',c:'#0059a5',tint:'#e8f1fb',img:'img/art-welfare.png'},
  {k:'lone',cat:'ssis',name:'고독사',c:'#e5484d',tint:'#fdeeee',img:'img/art-lone.png'},
  {k:'voice',cat:'ssis',name:'음성 QA',c:'#6b4fbb',tint:'#f0ebfb',img:'img/art-voice.png'}
@@ -400,7 +404,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch
 
 let items=[],sel='',stf='',svf='',q='',hq='',sortK='',sortD=1,editing=null,db=null,user=null,me='',names={},snap0=false,pendingOpen='';
 const setSave=(t,w)=>document.querySelectorAll('[data-save]').forEach(s=>{s.textContent=t;s.className='save'+(w?' warn':'')});
-const icon=p=>p.img?`<img class="${p.char?'char':''}" src="${p.img}" alt="">`:esc(p.name[0]);
+const icon=p=>p.img?`<img class="${p.char?'char':''}${p.logo?' logo':''}" src="${p.img}" alt="">`:esc(p.name[0]);
 const icStyle=p=>`--c:${p.c};--tint:${p.tint}`;
 const of=k=>items.filter(i=>i.project===k);
 const openOf=k=>of(k).filter(i=>OPEN(i.status));
