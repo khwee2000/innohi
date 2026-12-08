@@ -374,9 +374,20 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .sqb b{font-size:max(11px,calc(8.5*var(--u)))}
 .lk{left:calc(7*var(--u));right:auto;z-index:1}
 /* wide wordmark instead of art (반디온 → 한전MCS) */
-.sq.wide .sqt{left:0;right:0;top:calc(18*var(--u));bottom:calc(16*var(--u));display:flex;align-items:center;justify-content:center}
+.sq.wide .sqt{left:0;right:0;top:calc(36*var(--u));bottom:calc(14*var(--u));display:flex;align-items:center;justify-content:center}
 .sq.wide .ic{width:calc(78*var(--u));height:auto;background:transparent;overflow:visible}
 .sq.wide .ic img{height:auto;object-fit:contain}
+/* ---------- project owner / server ---------- */
+.sqb .mt{display:block;font-size:max(9px,calc(5.4*var(--u)));color:#4e5968;margin-top:calc(1.6*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(86*var(--u))}
+.sqb .mt:first-of-type{margin-top:calc(3*var(--u))}
+.sqb .mt i{font-style:normal;font-weight:700;color:#8b95a1;margin-right:calc(2*var(--u))}
+.sqb .mt.z{color:#c4cad1}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.pmeta label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.pmeta label span{font-weight:700;white-space:nowrap}
+.pmeta input{font:inherit;font-size:14px;color:var(--ink);border:1px solid transparent;background:#f4f5f7;border-radius:8px;padding:5px 9px;width:min(180px,40vw)}
+.pmeta input:hover{border-color:#dfe3e8}
+.pmeta input:focus{outline:none;border-color:#3182f6;background:#fff;box-shadow:0 0 0 3px #e8f3ff}
 </style>
 </head>
 <body>
@@ -400,7 +411,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
  <main class="main">
   <div class="ph">
    <span class="ic" id="pic"></span>
-   <div class="t"><small id="pcat"></small><h1 id="ptitle"></h1></div>
+   <div class="t"><small id="pcat"></small><h1 id="ptitle"></h1><div class="pmeta"><label><span>담당자</span><input id="mOwner" placeholder="이름 입력" autocomplete="off" maxlength="40"></label><label><span>서버 위치</span><input id="mServer" placeholder="예: AWS 서울, 사내 IDC" autocomplete="off" maxlength="80"></label></div></div>
    <button class="btn" id="add" type="button" title="단축키 N">+ 이슈 등록 <kbd style="background:transparent;color:#dce8ff;border-color:#8fb8ff">N</kbd></button>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -475,7 +486,7 @@ const hl=(t,qq)=>{t=String(t??'');if(!qq)return esc(t);const re=new RegExp('('+q
 const typing=e=>{const t=e.target;return t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-let items=[],sel='',stf='',svf='',q='',hq='',sortK='',sortD=1,editing=null,db=null,user=null,me='',names={},snap0=false,pendingOpen='';
+let meta={},items=[],sel='',stf='',svf='',q='',hq='',sortK='',sortD=1,editing=null,db=null,user=null,me='',names={},snap0=false,pendingOpen='';
 const setSave=(t,w)=>{document.querySelectorAll('[data-save]').forEach(s=>{s.textContent=t;s.className='save'+(w?' warn':'')});if(w&&!$('home').hidden&&typeof toast==='function')toast(t)};
 const icon=p=>p.img?`<img class="${p.char?'char':''}${p.logo?' logo':''}" src="${p.img}" alt="">`:esc(p.name[0]);
 const icStyle=p=>`--c:${p.c};--tint:${p.tint}`;
@@ -500,6 +511,11 @@ const issueText=i=>{const p=PJM[i.project];return `[${p?p.name:''}] ${i.title}\n
 const GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 const GHI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
 const lk=p=>(p.web||p.gh)?`<span class="lk">${p.web?`<a href="${p.web}" target="_blank" rel="noopener" title="웹페이지 바로가기" aria-label="${esc(p.name)} 웹페이지">${GLOBE}</a>`:''}${p.gh?`<a href="${p.gh}" target="_blank" rel="noopener" title="GitHub 바로가기" aria-label="${esc(p.name)} GitHub">${GHI}</a>`:''}</span>`:'';
+const mline=(l,v)=>`<span class="mt${v?'':' z'}"><i>${l}</i>${v?esc(v):'미입력'}</span>`;
+const fillMeta=()=>{if(!sel)return;const m=meta[sel]||{};if(document.activeElement!==$('mOwner'))$('mOwner').value=m.owner||'';if(document.activeElement!==$('mServer'))$('mServer').value=m.server||''};
+async function saveMeta(){if(!sel)return;const k=sel,cur=meta[k]||{},nx={owner:$('mOwner').value.trim(),server:$('mServer').value.trim()};if(nx.owner===(cur.owner||'')&&nx.server===(cur.server||''))return;meta={...meta,[k]:{...cur,...nx,updated:Date.now()}};
+ if(!db){store.set('qa.meta',meta);toast('저장했습니다.');return}
+ try{await db.collection('projects').doc(k).set(meta[k]);toast('저장했습니다.')}catch(e){meta={...meta,[k]:cur};fillMeta();toast('저장하지 못했습니다.')}}
 const drawHome=()=>{
  const allOpen=items.filter(i=>OPEN(i.status)),high=allOpen.filter(i=>i.sev==='높음').length;
  $('hsum').textContent=items.length?`열린 이슈 ${allOpen.length}개 · 높음 ${high}개`:'프로젝트 시트를 눌러 이슈를 등록하세요.';
@@ -508,7 +524,7 @@ const drawHome=()=>{
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
   const tiles=ps.map((p,ti)=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<div class="sq${p.wide?' wide':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span>${lk(p)}</div>`}).join('');
+   return `<div class="sq${p.wide?' wide':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b>${mline('담당',meta[p.k]?.owner)}${mline('서버',meta[p.k]?.server)}</span>${lk(p)}</div>`}).join('');
   return `<section class="crow" style="--r:${ri}" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
@@ -565,7 +581,7 @@ const route=()=>{
  if(sel!==was){stf='';svf='';q='';sortK='';$('q').value=''}
  $('home').hidden=!!k;$('proj').hidden=!k;
  if(!k&&(was||!route.done)){const f=$('folders');f.classList.remove('enter');void f.offsetWidth;f.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>f.classList.remove('enter'),2200)}route.done=1;
- if(k){const p=PJM[k],ic=$('pic');ic.setAttribute('style',icStyle(p));ic.innerHTML=icon(p);$('ptitle').textContent=p.name;$('pcat').textContent=CATM[p.cat].name;document.title=p.name+' · 이노하이 QA'}else document.title='이노하이 QA 관리 시트';
+ if(k){const p=PJM[k],ic=$('pic');ic.setAttribute('style',icStyle(p));ic.innerHTML=icon(p);$('ptitle').textContent=p.name;fillMeta();$('pcat').textContent=CATM[p.cat].name;document.title=p.name+' · 이노하이 QA'}else document.title='이노하이 QA 관리 시트';
  if($('drawer').classList.contains('on'))forceClose();
  draw();if(was!==sel)window.scrollTo(0,0);
  if(pendingOpen){const it=items.find(i=>i.id===pendingOpen);pendingOpen='';if(it)openDrawer(it)}
@@ -574,6 +590,7 @@ const goHome=()=>{history.pushState(null,'',location.pathname+location.search);r
 
 /* events */
 $('folders').addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
+['mOwner','mServer'].forEach(id=>{const el=$(id);el.addEventListener('change',saveMeta);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}else if(e.key==='Escape'){fillMeta();el.blur()}})});
 $('folders').addEventListener('keydown',e=>{if(e.target.matches('.sq[data-k]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='p-'+e.target.dataset.k}});
 $('rlist')&&$('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const it=items.find(i=>i.id===b.dataset.id);if(!it)return;pendingOpen=it.id;if(location.hash==='#p-'+it.project)route();else location.hash='p-'+it.project});
 $('side').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
@@ -673,10 +690,11 @@ const tmo=setTimeout(()=>{if(!snap0)setSave('서버 응답이 늦습니다. 잠�
 (async()=>{
  try{
   const c=window.claude;
-  if(!c||!c.use){clearTimeout(tmo);items=store.get('qa.items')||[];draw();setSave('이 브라우저에 저장됨');return}
+  if(!c||!c.use){clearTimeout(tmo);items=store.get('qa.items')||[];meta=store.get('qa.meta')||{};draw();setSave('이 브라우저에 저장됨');return}
   [db,user]=await Promise.all([c.use('db'),c.use('user')]);
   if(user){try{me=await user.id()}catch{}try{const p=await user.me();if(p&&p.name){$('who').textContent=p.name;$('who2').textContent=p.name}}catch{}}
   if(!db){clearTimeout(tmo);setSave('로그인해야 기록이 저장됩니다',1);return}
+  db.collection('projects').onSnapshot(s=>{meta=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));fillMeta();if(!sel)drawHome()},()=>{});
   db.collection('items').onSnapshot(s=>{
    snap0=true;clearTimeout(tmo);
    items=s.docs.map(d=>({id:d.id,...d.data()}));
