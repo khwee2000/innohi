@@ -534,6 +534,10 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .bt.isicon .ba{box-shadow:none}
 .bt .mt{max-width:100%;display:block;width:fit-content;padding-right:8px}
 .bh .lg img.lg-out{width:76px}
+/* category-tinted panels */
+.bcat{background:linear-gradient(165deg,var(--ft) 0%,color-mix(in srgb,var(--ft) 55%,#fff) 100%)}
+.bcat .bh b{color:color-mix(in srgb,var(--cc) 82%,#191f28)}
+.bcat .bh small{color:color-mix(in srgb,var(--cc) 55%,#8b95a1)}
 </style>
 </head>
 <body>
@@ -677,7 +681,7 @@ const drawHome=()=>{
   const P=PJ,ao=P.reduce((a,p)=>a+openOf(p.k).length,0),ah=P.reduce((a,p)=>a+hotN(p.k),0);
   $('hsum').textContent='프로젝트를 눌러 이슈 시트를 여세요.';
   let gi=0;
-  $('folders').innerHTML=`<div class="bento">${CAT.map((c,ri)=>{const ps=PJ.filter(p=>p.cat===c.k);return `<section class="bcat" style="--r:${ri}" aria-label="${c.name}"><header class="bh"><span class="lg">${c.logo}</span><b>${c.name}</b><small>${ps.length}개</small></header><div class="btiles">${ps.map(p=>{const h=hotN(p.k),n=openOf(p.k).length;gi++;return `<div class="bt${p.wide?' wide':''}${p.logo?' isicon':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="--c:${p.c};--tint:${p.tint};--i:${gi}"><span class="bn">${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</span>${mline('담당',mt(p.k)?.owner)}${mline('서버',mt(p.k)?.server)}<img class="ba" src="${p.img}" alt="">${n?`<span class="bo">열림 ${n}</span>`:''}${lk(p)}</div>`}).join('')}</div></section>`}).join('')}</div>`;
+  $('folders').innerHTML=`<div class="bento">${CAT.map((c,ri)=>{const ps=PJ.filter(p=>p.cat===c.k);return `<section class="bcat" style="--r:${ri};--cc:${c.c};--ft:${c.ft}" aria-label="${c.name}"><header class="bh"><span class="lg">${c.logo}</span><b>${c.name}</b><small>${ps.length}개</small></header><div class="btiles">${ps.map(p=>{const h=hotN(p.k),n=openOf(p.k).length;gi++;return `<div class="bt${p.wide?' wide':''}${p.logo?' isicon':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="--c:${p.c};--tint:${p.tint};--i:${gi}"><span class="bn">${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</span>${mline('담당',mt(p.k)?.owner)}${mline('서버',mt(p.k)?.server)}<img class="ba" src="${p.img}" alt="">${n?`<span class="bo">열림 ${n}</span>`:''}${lk(p)}</div>`}).join('')}</div></section>`}).join('')}</div>`;
   flipFirst=null;return;
  }
  if(!hcat){
