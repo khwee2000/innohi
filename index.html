@@ -346,6 +346,14 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
  .cc .cl img{max-height:30px}
  .cc .cb b{font-size:14px}
 }
+/* ---------- home entrance: tiles pop out of the category card ---------- */
+@keyframes ccIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes sqOut{0%{opacity:0;transform:translateX(calc(-105% * var(--i))) scale(.6)}70%{opacity:1;transform:translateX(0) scale(1.03)}100%{opacity:1;transform:none}}
+.folders.enter .cc{animation:ccIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r)*.18s)}
+.folders.enter .sq{animation:sqOut .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r)*.18s + .2s + var(--i)*.09s)}
+.folders.enter .crow{position:relative}
+.folders.enter .cc{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.folders.enter .cc,.folders.enter .sq{animation:none}}
 </style>
 </head>
 <body>
@@ -472,13 +480,13 @@ const issueText=i=>{const p=PJM[i.project];return `[${p?p.name:''}] ${i.title}\n
 const drawHome=()=>{
  const allOpen=items.filter(i=>OPEN(i.status)),high=allOpen.filter(i=>i.sev==='높음').length;
  $('hsum').textContent=items.length?`열린 이슈 ${allOpen.length}개 · 높음 ${high}개`:'프로젝트 시트를 눌러 이슈를 등록하세요.';
- $('folders').innerHTML=CAT.map(c=>{
+ $('folders').innerHTML=CAT.map((c,ri)=>{
   const ps=PJ.filter(p=>p.cat===c.k),o=ps.reduce((a,p)=>a+openOf(p.k).length,0),hh=ps.reduce((a,p)=>a+hotN(p.k),0);
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
-  const tiles=ps.map(p=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
+  const tiles=ps.map((p,ti)=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<button type="button" class="sq" data-k="${p.k}" style="${icStyle(p)}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
-  return `<section class="crow" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
+   return `<button type="button" class="sq" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
+  return `<section class="crow" style="--r:${ri}" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
 /* (2)(3) recent + global search */
@@ -533,6 +541,7 @@ const route=()=>{
  const was=sel;sel=k;
  if(sel!==was){stf='';svf='';q='';sortK='';$('q').value=''}
  $('home').hidden=!!k;$('proj').hidden=!k;
+ if(!k&&(was||!route.done)){const f=$('folders');f.classList.remove('enter');void f.offsetWidth;f.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>f.classList.remove('enter'),2200)}route.done=1;
  if(k){const p=PJM[k],ic=$('pic');ic.setAttribute('style',icStyle(p));ic.innerHTML=icon(p);$('ptitle').textContent=p.name;$('pcat').textContent=CATM[p.cat].name;document.title=p.name+' · 이노하이 QA'}else document.title='이노하이 QA 관리 시트';
  if($('drawer').classList.contains('on'))forceClose();
  draw();if(was!==sel)window.scrollTo(0,0);
