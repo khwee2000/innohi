@@ -292,33 +292,22 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 /* ---------- partner logo ---------- */
 .sqb .ptn{display:block;height:20px;width:auto;margin-bottom:8px}
 
-/* ---------- card style variants (?v=1..5) ---------- */
-/* 1 파스텔 틴트 */
-html[data-v="1"] .sq{background:var(--tint);border-color:transparent;box-shadow:none}
-html[data-v="1"] .sq:hover{box-shadow:0 12px 28px rgba(17,24,39,.10)}
-html[data-v="1"] .cc{background:#f4f5f7;border-color:transparent;box-shadow:none}
-html[data-v="1"] .sq .ic{background:transparent}
-/* 2 컬러 밴드 + 그림 받침 */
-html[data-v="2"] .sq{box-shadow:inset 0 5px 0 var(--c),0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.10)}
-html[data-v="2"] .sq .sqt{background:var(--tint);border-radius:16px;margin:4px 0 0;padding:10px}
-html[data-v="2"] .sq .ic{background:transparent}
-html[data-v="2"] .cc{box-shadow:inset 0 5px 0 #191f28,0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.10)}
-/* 3 다크 */
-html[data-v="3"] .sq,html[data-v="3"] .cc{background:#191f28;color:#fff;border-color:#191f28}
-html[data-v="3"] .sq .ic{background:#fff;border-radius:22px}
-html[data-v="3"] .sq .n small,html[data-v="3"] .cc .cb b{color:#9aa4b2}
-html[data-v="3"] .sq .n.z{color:#4e5968}
-html[data-v="3"] .cc .cl{background:#fff;border-radius:18px;padding:10px 14px}
-html[data-v="3"] .sqb .ptn{background:#fff;border-radius:6px;padding:3px 6px;height:18px}
-/* 4 그라데이션 + 큰 그림 */
-html[data-v="4"] .sq{background:linear-gradient(165deg,var(--tint) 0%,#fff 72%);border-color:transparent}
-html[data-v="4"] .sq .ic{background:transparent;width:120px;height:120px}
-html[data-v="4"] .cc{background:linear-gradient(165deg,#f2f4f6 0%,#fff 72%);border-color:transparent}
-/* 5 굵은 테두리 (네오 브루탈) */
-html[data-v="5"] .sq,html[data-v="5"] .cc{border:2px solid #191f28;border-radius:16px;box-shadow:5px 5px 0 #191f28}
-html[data-v="5"] .sq:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #191f28;border-color:#191f28}
-html[data-v="5"] .sq .ic{background:var(--tint);border-radius:12px;border:2px solid #191f28}
-html[data-v="5"] .cc{background:#ffe066}
+/* ---------- card style: gradient + large art ---------- */
+.sq{background:linear-gradient(165deg,var(--tint) 0%,#fff 72%);border-color:transparent}
+.sq .ic{background:transparent;width:120px;height:120px}
+.cc{background:linear-gradient(165deg,#f2f4f6 0%,#fff 72%);border-color:transparent}
+@media(max-width:760px){.sq .ic{width:88px;height:88px}}
+/* smaller cards */
+.folders{max-width:840px;gap:10px}
+.crow{gap:10px}
+.cc,.sq{border-radius:20px;padding:14px}
+.sq .ic{width:96px;height:96px}
+.sq .n{font-size:22px}
+.sqb b{font-size:14px}
+.sqb .ptn{height:16px;margin-bottom:6px}
+.cc .cl img{max-height:40px;max-width:min(76%,140px)}
+.cc .cb b{font-size:14px}
+@media(max-width:760px){.sq .ic{width:80px;height:80px}}
 
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.hgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -339,7 +328,6 @@ html[data-v="5"] .cc{background:#ffe066}
 </style>
 </head>
 <body>
-<script>{const v=new URLSearchParams(location.search).get("v");if(v)document.documentElement.dataset.v=v}</script>
 
 <section id="home">
  <header class="hhead">
@@ -405,7 +393,7 @@ html[data-v="5"] .cc{background:#ffe066}
 {
 const PJ=[
  {k:'jeju',cat:'dgu',name:'제주안부똑똑',c:'#448cff',tint:'#eaf2ff',img:'img/art-jeju.png'},
- {k:'bandion',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/logo-bandion.svg',logo:1,partner:'img/kepco-mcs.png',partnerAlt:'한전MCS'},
+ {k:'bandion',cat:'dgu',name:'반디온',c:'#3182f6',tint:'#e8f3ff',img:'img/art-bandion.png',partner:'img/kepco-mcs.png',partnerAlt:'한전MCS'},
  {k:'fish',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/art-fish.png'},
  {k:'night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/logo-night.png',logo:1},
  {k:'golf',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/logo-golf.png',logo:1},
@@ -418,7 +406,7 @@ const BAG='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width=
 const CAT=[
  {k:'dgu',name:'동국대학교',c:'#d9690a',ft:'#fdf1e4',logo:'<img src="img/dongguk.png" alt="">'},
  {k:'ssis',name:'사보원',c:'#00843f',ft:'#e7f4ec',logo:'<img src="img/ssis.svg" alt="">'},
- {k:'out',name:'외주용역',c:'#2f74e6',ft:'#ebf2fe',logo:BAG}
+ {k:'out',name:'외주용역',c:'#2f74e6',ft:'#ebf2fe',logo:'<img src="innohi-logo.png" alt="INNOHI">'}
 ];
 const CATM=Object.fromEntries(CAT.map(c=>[c.k,c]));
 const ST=[['대기','#f2f4f6','#4e5968'],['진행 중','#e8f0ff','#2f74e6'],['수정 완료','#f0ebfb','#6b4fbb'],['재검증 통과','#e6f7ed','#1f8a4c'],['보류','#fff4e0','#b26a00']];
