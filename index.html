@@ -285,6 +285,10 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .ic img.logo{mix-blend-mode:normal;filter:none;border-radius:22%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .sq .ic img.logo{width:72%;height:72%;margin:10%}
 
+/* ---------- card shadow ---------- */
+.cc,.sq{box-shadow:0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.12)}
+.sq:hover{box-shadow:0 4px 10px rgba(17,24,39,.08),0 18px 40px rgba(17,24,39,.16)}
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.hgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -432,7 +436,7 @@ const drawHome=()=>{
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
   const tiles=ps.map(p=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<button type="button" class="sq" data-k="${p.k}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb"><b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b><small>${mine.length?'마지막 등록 '+when(last):'등록된 이슈 없음'}</small><span class="stc">${sc}</span></span></button>`}).join('');
+   return `<button type="button" class="sq" data-k="${p.k}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb"><b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
   return `<section class="crow" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
