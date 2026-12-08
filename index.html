@@ -292,6 +292,34 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 /* ---------- partner logo ---------- */
 .sqb .ptn{display:block;height:20px;width:auto;margin-bottom:8px}
 
+/* ---------- card style variants (?v=1..5) ---------- */
+/* 1 파스텔 틴트 */
+html[data-v="1"] .sq{background:var(--tint);border-color:transparent;box-shadow:none}
+html[data-v="1"] .sq:hover{box-shadow:0 12px 28px rgba(17,24,39,.10)}
+html[data-v="1"] .cc{background:#f4f5f7;border-color:transparent;box-shadow:none}
+html[data-v="1"] .sq .ic{background:transparent}
+/* 2 컬러 밴드 + 그림 받침 */
+html[data-v="2"] .sq{box-shadow:inset 0 5px 0 var(--c),0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.10)}
+html[data-v="2"] .sq .sqt{background:var(--tint);border-radius:16px;margin:4px 0 0;padding:10px}
+html[data-v="2"] .sq .ic{background:transparent}
+html[data-v="2"] .cc{box-shadow:inset 0 5px 0 #191f28,0 2px 6px rgba(17,24,39,.06),0 12px 28px rgba(17,24,39,.10)}
+/* 3 다크 */
+html[data-v="3"] .sq,html[data-v="3"] .cc{background:#191f28;color:#fff;border-color:#191f28}
+html[data-v="3"] .sq .ic{background:#fff;border-radius:22px}
+html[data-v="3"] .sq .n small,html[data-v="3"] .cc .cb b{color:#9aa4b2}
+html[data-v="3"] .sq .n.z{color:#4e5968}
+html[data-v="3"] .cc .cl{background:#fff;border-radius:18px;padding:10px 14px}
+html[data-v="3"] .sqb .ptn{background:#fff;border-radius:6px;padding:3px 6px;height:18px}
+/* 4 그라데이션 + 큰 그림 */
+html[data-v="4"] .sq{background:linear-gradient(165deg,var(--tint) 0%,#fff 72%);border-color:transparent}
+html[data-v="4"] .sq .ic{background:transparent;width:120px;height:120px}
+html[data-v="4"] .cc{background:linear-gradient(165deg,#f2f4f6 0%,#fff 72%);border-color:transparent}
+/* 5 굵은 테두리 (네오 브루탈) */
+html[data-v="5"] .sq,html[data-v="5"] .cc{border:2px solid #191f28;border-radius:16px;box-shadow:5px 5px 0 #191f28}
+html[data-v="5"] .sq:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #191f28;border-color:#191f28}
+html[data-v="5"] .sq .ic{background:var(--tint);border-radius:12px;border:2px solid #191f28}
+html[data-v="5"] .cc{background:#ffe066}
+
 /* ---------- responsive ---------- */
 @media(max-width:1080px){.hgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -311,6 +339,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 </style>
 </head>
 <body>
+<script>{const v=new URLSearchParams(location.search).get("v");if(v)document.documentElement.dataset.v=v}</script>
 
 <section id="home">
  <header class="hhead">
@@ -439,7 +468,7 @@ const drawHome=()=>{
   const card=`<div class="cc"><span class="cl">${c.logo}</span><span class="cb"><b>${c.name}</b></span></div>`;
   const tiles=ps.map(p=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
-   return `<button type="button" class="sq" data-k="${p.k}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
+   return `<button type="button" class="sq" data-k="${p.k}" style="${icStyle(p)}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span><span class="n${n?'':' z'}" aria-label="열린 이슈 ${n}">${n}<small>열림</small></span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b></span></button>`}).join('');
   return `<section class="crow" aria-label="${c.name}">${card}${tiles}</section>`}).join('');
  drawRecent();
 };
