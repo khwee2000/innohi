@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 4 · 카드 덱</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(160deg,#fdf6ee 0%,#f3f0fb 50%,#eaf4fb 100%);color:#191f28;font:15px/1.5 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 32px 40px;text-align:center}
+h1{font-size:clamp(30px,3.6vw,46px);font-weight:900;letter-spacing:-.04em}
+.sub{color:#6b7684;margin-top:8px}
+.decks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:70px}
+.deck{position:relative;height:420px;display:flex;flex-direction:column;align-items:center}
+.stack{position:relative;width:200px;height:270px;margin-top:20px}
+.card{position:absolute;left:0;top:0;width:200px;height:270px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -18px rgba(25,31,40,.35),0 0 0 1px rgba(25,31,40,.05);overflow:hidden;transform-origin:50% 120%;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s;cursor:pointer;text-align:left}
+.card .art{height:170px;background:var(--tint);display:grid;place-items:center}
+.card .art img{width:76%;height:76%;object-fit:contain}
+.card .art img.icon{width:46%;height:46%;border-radius:22%}
+.card .art img.wide{width:80%;height:auto}
+.card .tx{padding:14px 16px}
+.card .tx b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card .tx small{color:#8b95a1;font-size:12px}
+.card .tx small i{font-style:normal;color:#e5484d;font-weight:700}
+.card.cover{background:#191f28;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10}
+.card.cover .lg{background:#fff;border-radius:14px;padding:12px 16px}
+.card.cover .lg img{width:120px;height:auto;display:block}
+.card.cover b{font-size:20px;font-weight:800}
+.card.cover small{color:#8b95a1;font-size:12px}
+/* closed: slight messy stack */
+.card:nth-child(1){transform:rotate(-6deg) translate(-6px,4px)}
+.card:nth-child(2){transform:rotate(4deg) translate(6px,2px)}
+.card:nth-child(3){transform:rotate(-2deg)}
+.card.cover{transform:none}
+/* open: fan */
+.deck.open .card.cover{transform:translateY(150px) scale(.55)}
+.deck.open .card:not(.cover){transform:rotate(calc(var(--i)*14deg)) translateY(-24px)}
+.deck.open .card:not(.cover):hover{transform:rotate(calc(var(--i)*14deg)) translateY(-44px);box-shadow:0 30px 50px -18px rgba(25,31,40,.45),0 0 0 2px var(--c)}
+.hint{position:absolute;bottom:0;font-size:13px;color:#8b95a1;transition:opacity .3s}
+.deck.open .hint{opacity:0}
+@media(max-width:900px){.decks{grid-template-columns:1fr;gap:10px}}
+</style></head><body>
+<div class="wrap">
+ <h1>분류 카드를 펼쳐 보세요</h1>
+ <p class="sub">마우스를 올리면 덱이 부채꼴로 펼쳐지고, 프로젝트 카드를 누르면 이슈 시트가 열려요.</p>
+ <div class="decks" id="d"></div>
+</div>
+<script src="data.js"></script>
+<script>
+d.innerHTML=QA.cats.map(c=>{const ps=QA.of(c.k),m=(ps.length-1)/2,hh=ps.reduce((a,p)=>a+p.hot,0);return `<div class="deck"><div class="stack">${ps.map((p,i)=>`<div class="card" style="--i:${i-m};--tint:${p.tint};--c:${p.c}"><div class="art"><img class="${p.wide?'wide':p.icon?'icon':''}" src="${p.img}" alt=""></div><div class="tx"><b>${p.name}</b><small>열림 ${p.open}${p.hot?` · <i>높음 ${p.hot}</i>`:''}</small></div></div>`).join('')}<div class="card cover"><span class="lg"><img src="${c.logo}" alt=""></span><b>${c.name}</b><small>프로젝트 ${ps.length}개${hh?` · 높음 ${hh}`:''}</small></div></div><span class="hint">올려서 펼치기</span></div>`}).join('');
+document.querySelectorAll('.deck').forEach((k,i)=>{k.addEventListener('mouseenter',()=>k.classList.add('open'));k.addEventListener('mouseleave',()=>k.classList.remove('open'));k.addEventListener('click',()=>k.classList.toggle('open'))});
+if(new URLSearchParams(location.search).has('open'))document.querySelectorAll('.deck').forEach(k=>k.classList.add('open'));
+</script></body></html>

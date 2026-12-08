@@ -461,6 +461,26 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
  .pick.mini .pk small{display:none}
  .rcol .cgrp{max-width:none}
 }
+/* ---------- Toss-style category cards (reference: toss insight) ---------- */
+.hwrap{text-align:left;max-width:1040px}
+.hwrap h1{font-size:clamp(28px,3.2vw,40px)}
+.pick{max-width:none;gap:clamp(12px,1.6vw,20px)}
+.pk{aspect-ratio:.9;justify-content:flex-end;gap:6px;padding:clamp(20px,2.6vw,34px) 20px clamp(26px,3vw,40px);border:0;border-radius:clamp(24px,2.8vw,36px);
+ background:linear-gradient(180deg,#f8f9fb 0%,#f3f6fa 42%,#dde9fd 100%);box-shadow:none}
+.pk:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(49,130,246,.45);border:0;background:linear-gradient(180deg,#f8f9fb 0%,#eef3fb 38%,#d2e3fd 100%)}
+.pk .cl{flex:1;display:flex;align-items:center;justify-content:center;height:auto;margin:0}
+.pk .cl img{width:clamp(130px,17vw,220px)}
+.folders{max-width:none}
+.pick{width:100%}
+.pk b{font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;color:#191f28}
+.pk small{font-size:14px;color:#6b7684}
+@media(max-width:600px){
+ .pick{max-width:none}
+ .pk{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;padding:16px 20px;gap:14px;border-radius:22px}
+ .pk .cl{flex:none;width:110px}
+ .pk .cl img{width:100px}
+ .pk b{font-size:17px}
+}
 </style>
 </head>
 <body>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 3 · 에디토리얼</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#f4f1ea;color:#141414;font:15px/1.5 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 40px 80px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #141414;padding-bottom:12px;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;padding:44px 0 40px;border-bottom:1px solid #141414}
+.hero h1{font-size:clamp(56px,8.4vw,128px);line-height:.92;font-weight:900;letter-spacing:-.06em}
+.hero h1 em{font-style:normal;color:#e5484d}
+.hero p{font-size:17px;color:#3d3d3d;max-width:34ch}
+.hero .nums{display:flex;gap:28px;margin-top:22px}
+.hero .nums b{display:block;font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.hero .nums small{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#6b6b6b}
+.sec{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid #141414}
+.sec .no{font:800 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding-top:12px}
+.sec .no img{display:block;width:96px;height:auto;margin-top:16px;filter:grayscale(1) contrast(1.2);opacity:.75}
+.sec h2{font-size:clamp(38px,5vw,64px);font-weight:900;letter-spacing:-.05em;line-height:1;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid rgba(20,20,20,.18);cursor:pointer;position:relative}
+.row .nm{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.04em;flex:1;transition:transform .3s,color .3s}
+.row .meta{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#6b6b6b}
+.row .hot{font:800 11px/1 ui-monospace,Menlo,monospace;color:#fff;background:#e5484d;padding:5px 8px;border-radius:999px}
+.row .ar{font-size:26px;transition:transform .3s}
+.row:hover .nm{transform:translateX(14px);color:var(--c)}
+.row:hover .ar{transform:translateX(6px) rotate(-45deg)}
+#pv{position:fixed;left:0;top:0;width:220px;height:220px;border-radius:24px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(-4deg);transition:opacity .2s,transform .25s;background:var(--tint,#fff);box-shadow:0 30px 60px -20px rgba(0,0,0,.35);display:grid;place-items:center;z-index:5}
+#pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+#pv img{width:78%;height:78%;object-fit:contain}
+#pv img.icon{width:56%;height:56%;border-radius:22%}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.sec{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+ <div class="mast"><span>INNOHI — QA Sheet</span><span>Vol. 2026 · 12</span></div>
+ <div class="hero"><h1>무엇을<br>점검할까<em>?</em></h1><div><p>세 곳의 고객, 여덟 개의 프로젝트. 이름 위에 마우스를 올리면 미리 보이고, 누르면 이슈 시트가 열려요.</p><div class="nums"><div><b id="no"></b><small>OPEN</small></div><div><b id="nh" style="color:#e5484d"></b><small>HIGH</small></div><div><b>8</b><small>PROJECTS</small></div></div></div></div>
+ <div id="list"></div>
+</div>
+<div id="pv"><img alt=""></div>
+<script src="data.js"></script>
+<script>
+const P=QA.projects;no.textContent=P.reduce((a,p)=>a+p.open,0);nh.textContent=P.reduce((a,p)=>a+p.hot,0);
+list.innerHTML=QA.cats.map((c,i)=>`<section class="sec"><div class="no">0${i+1}<img src="${c.logo}" alt=""></div><div><h2>${c.name}</h2>${QA.of(c.k).map(p=>`<div class="row" style="--c:${p.c}" data-k="${p.k}"><span class="nm">${p.name}</span>${p.hot?`<span class="hot">높음 ${p.hot}</span>`:''}<span class="meta">열림 ${String(p.open).padStart(2,'0')}</span><span class="ar">→</span></div>`).join('')}</div></section>`).join('');
+const pv=document.getElementById('pv'),im=pv.querySelector('img');
+document.querySelectorAll('.row').forEach(r=>{const p=P.find(x=>x.k===r.dataset.k);
+ r.addEventListener('mouseenter',()=>{im.src=p.img;im.className=p.icon?'icon':'';pv.style.setProperty('--tint',p.tint);pv.classList.add('on')});
+ r.addEventListener('mouseleave',()=>pv.classList.remove('on'));
+ r.addEventListener('mousemove',e=>{pv.style.left=(e.clientX+150)+'px';pv.style.top=e.clientY+'px'})});
+</script></body></html>

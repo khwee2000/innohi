@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 2 · 오빗</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(60% 60% at 50% 45%,#ffffff 0%,#f1f3f7 60%,#e9ecf2 100%);color:#191f28;font:15px/1.5 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;overflow:hidden}
+.stage{position:relative;width:min(1200px,100vw);height:min(860px,100vh);margin:0 auto}
+.ring{position:absolute;left:50%;top:50%;border:1px dashed #d5dae1;border-radius:50%;transform:translate(-50%,-50%)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;background:#191f28;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 30px 60px -20px rgba(25,31,40,.45),inset 0 0 0 8px rgba(255,255,255,.06)}
+.hub small{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#8b95a1;margin-bottom:10px}
+.hub b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.hub em{font-style:normal;margin-top:10px;font-size:13px;color:#c4cad1}
+.hub em i{font-style:normal;color:#ff8a8d;font-weight:700}
+.node{position:absolute;width:0;height:0}
+.planet{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 20px 40px -18px rgba(25,31,40,.35),0 0 0 1px rgba(25,31,40,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:2}
+.planet img{width:96px;height:auto}
+.planet b{font-size:14px;font-weight:800}
+.orbit{position:absolute;left:0;top:0;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;border:1px solid rgba(25,31,40,.07);animation:spin 40s linear infinite}
+.node:hover .orbit{animation-play-state:paused}
+.moon{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:var(--tint);box-shadow:0 10px 24px -10px rgba(25,31,40,.35),0 0 0 3px #fff;display:grid;place-items:center;cursor:pointer;transform:rotate(var(--a)) translate(165px) rotate(calc(-1*var(--a)))}
+.moon>div{animation:spin 40s linear infinite reverse;display:grid;place-items:center;width:100%;height:100%}
+.node:hover .moon>div{animation-play-state:paused}
+.moon img{width:64px;height:64px;object-fit:contain}
+.moon img.icon{width:46px;height:46px;border-radius:22%}
+.moon img.wide{width:66px;height:auto}
+.moon .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font-size:12px;font-weight:700;background:#fff;padding:3px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(25,31,40,.08)}
+.moon .dot{position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.moon:hover{box-shadow:0 14px 30px -10px rgba(25,31,40,.45),0 0 0 3px var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#8b95a1}
+</style></head><body>
+<div class="stage" id="st">
+ <div class="ring" style="width:620px;height:620px"></div>
+ <div class="hub"><small>INNOHI QA</small><b>이노하이<br>QA 관리 시트</b><em id="hs"></em></div>
+ <div class="hint">행성에 마우스를 올리면 멈춰요 · 프로젝트를 눌러 이슈 시트로</div>
+</div>
+<script src="data.js"></script>
+<script>
+const st=document.getElementById('st'),P=QA.projects;
+document.getElementById('hs').innerHTML=`열린 이슈 ${P.reduce((a,p)=>a+p.open,0)} · <i>높음 ${P.reduce((a,p)=>a+p.hot,0)}</i>`;
+const R=310,cx=()=>st.clientWidth/2,cy=()=>st.clientHeight/2;
+QA.cats.forEach((c,i)=>{const ang=(-90+i*120)*Math.PI/180;const n=document.createElement('div');n.className='node';n.style.left=`calc(50% + ${Math.cos(ang)*R}px)`;n.style.top=`calc(50% + ${Math.sin(ang)*R*0.82}px)`;
+ const ps=QA.of(c.k);
+ n.innerHTML=`<div class="orbit">${ps.map((p,j)=>`<div class="moon" style="--a:${j*360/ps.length+(i*40)}deg;--tint:${p.tint};--c:${p.c}"><div><img class="${p.wide?'wide':p.icon?'icon':''}" src="${p.img}" alt=""><span class="lb">${p.name}</span>${p.hot?`<span class="dot">${p.hot}</span>`:''}</div></div>`).join('')}</div><div class="planet"><img src="${c.logo}" alt=""><b>${c.name}</b></div>`;
+ st.appendChild(n)});
+// scale stage to fit
+const fit=()=>{const s=Math.min(1,window.innerWidth/1200,window.innerHeight/860);st.style.transform=`scale(${s})`;st.style.transformOrigin='50% 0'};fit();addEventListener('resize',fit);
+</script></body></html>
