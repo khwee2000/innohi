@@ -542,12 +542,14 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .bcat{background:linear-gradient(180deg,color-mix(in srgb,var(--ft) 70%,#fff) 0%,color-mix(in srgb,var(--ft) 30%,#fff) 55%,color-mix(in srgb,var(--ft) 12%,#fff) 100%)}
 .hwrap>h1,.hwrap>.hp{text-align:center;margin-left:auto;margin-right:auto}
 .bcat{box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px -14px color-mix(in srgb,var(--cc) 22%,rgba(17,24,39,.18))}
+#qaout{position:fixed;top:16px;right:20px;z-index:20;font-size:12.5px;font-weight:600;color:#6b7684;text-decoration:none;padding:6px 12px;border-radius:999px;background:rgba(17,24,39,.05)}#qaout:hover{background:#191f28;color:#fff}#qaout[hidden]{display:none}
 </style>
 </head>
 <body>
 
 <section id="home">
  <span id="who" hidden></span>
+ <a id="qaout" href="/api/qa/logout" hidden>로그아웃</a>
  <div class="hwrap">
   <h1>이노하이 QA 관리 시트</h1>
   <p class="hp" id="hsum"></p>
@@ -638,6 +640,15 @@ const when=ms=>{if(!ms)return'';const d=new Date(ms),n=new Date();if(d.toDateStr
 const rel=ms=>{if(!ms)return'';const m=(Date.now()-ms)/6e4;if(m<1)return'방금';if(m<60)return Math.floor(m)+'분 전';if(m<1440)return Math.floor(m/60)+'시간 전';if(m<10080)return Math.floor(m/1440)+'일 전';return day(ms)};
 const hl=(t,qq)=>{t=String(t??'');if(!qq)return esc(t);const re=new RegExp('('+qq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');return t.split(re).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')};
 const typing=e=>{const t=e.target;return t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))};
+/* REST-backed stand-in for the artifact db (used on innohi.ai.kr/qa) */
+const restDB=base=>{const subs={};let first=true;
+ const call=async(o)=>{const r=await fetch(base+'/data',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(o)});if(r.status===401){location.reload();throw 0}if(!r.ok)throw 0};
+ const poll=async()=>{try{const r=await fetch(base+'/data',{cache:'no-store',credentials:'same-origin'});if(r.status===401){location.reload();return}if(!r.ok)throw 0;const j=await r.json();
+   for(const n in subs){const m=j[n]||{};const docs=Object.entries(m).map(([id,d])=>({id,data:()=>d}));subs[n].forEach(f=>f.ok({docs,metadata:{fromCache:false}}))}first=false}
+  catch(e){if(first)for(const n in subs)subs[n].forEach(f=>f.err&&f.err(e))}};
+ let t;const kick=()=>{clearTimeout(t);t=setTimeout(poll,0)};
+ setInterval(()=>{if(!document.hidden)poll()},15000);addEventListener('focus',poll);
+ return {collection:n=>({doc:id=>({set:d=>call({col:n,id,doc:d}),delete:()=>call({col:n,id,del:true})}),onSnapshot:(ok,err)=>{(subs[n]=subs[n]||[]).push({ok,err});kick()}})}};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 let hcat='',meta={},items=[],sel='',stf='',svf='',q='',hq='',sortK='',sortD=1,editing=null,db=null,user=null,me='',names={},snap0=false,pendingOpen='';
@@ -867,8 +878,10 @@ const tmo=setTimeout(()=>{if(!snap0)setSave('서버 응답이 늦습니다. 잠�
 (async()=>{
  try{
   const c=window.claude;
-  if(!c||!c.use){clearTimeout(tmo);items=store.get('qa.items')||[];meta=store.get('qa.meta')||{};draw();setSave('이 브라우저에 저장됨');return}
-  [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+  const onSite=(!c||!c.use)&&/^\/qa\//.test(location.pathname); /* innohi.ai.kr/qa: server API */
+  if(!onSite&&(!c||!c.use)){clearTimeout(tmo);items=store.get('qa.items')||[];meta=store.get('qa.meta')||{};draw();setSave('이 브라우저에 저장됨');return}
+  if(onSite){db=restDB('/api/qa');user=null;const o=$('qaout');if(o)o.hidden=false}
+  else [db,user]=await Promise.all([c.use('db'),c.use('user')]);
   if(user){try{me=await user.id()}catch{}try{const p=await user.me();if(p&&p.name){$('who').textContent=p.name;$('who2').textContent=p.name}}catch{}}
   if(!db){clearTimeout(tmo);setSave('로그인해야 기록이 저장됩니다',1);return}
   db.collection('projects').onSnapshot(s=>{meta=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));fillMeta();if(!sel)drawHome()},()=>{});
