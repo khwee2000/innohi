@@ -481,6 +481,41 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
  .pk .cl img{width:100px}
  .pk b{font-size:17px}
 }
+/* ---------- white bento home (all categories at once) ---------- */
+.hwrap{max-width:1240px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.bcat{border-radius:28px;padding:16px;background:linear-gradient(180deg,#ffffff 0%,#f6f7f9 100%);border:1px solid #eceef1;box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px -18px rgba(17,24,39,.12);display:flex;flex-direction:column;gap:12px;text-align:left}
+.bh{display:flex;align-items:center;gap:12px;padding:2px 4px 4px}
+.bh .lg{height:42px;padding:0 12px;border-radius:12px;background:#fff;border:1px solid #eceef1;display:grid;place-items:center}
+.bh .lg img{height:22px;width:auto;display:block}
+.bh b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bh small{margin-left:auto;color:#8b95a1;font-size:12px;font-weight:600}
+.btiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bt{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #eef0f3;cursor:pointer;padding:14px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s,box-shadow .25s,border-color .25s}
+.bt:first-child{grid-column:1/-1;aspect-ratio:2/1}
+.bt::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 75% at 85% 90%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);transition:opacity .25s;opacity:.8;pointer-events:none}
+.bt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 35%,#fff);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+.bt:hover::before{opacity:1}
+.bt:focus-visible{outline:3px solid #b7d1ff;outline-offset:2px}
+.bt .bn{position:relative;z-index:1;font-size:15px;font-weight:800;letter-spacing:-.02em;color:#191f28;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.bt .mt{position:relative;z-index:1;font-size:11.5px;margin-top:3px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4e5968}
+.bt .mt:first-of-type{margin-top:6px}
+.bt .mt i{font-style:normal;font-weight:700;color:#8b95a1;margin-right:4px}
+.bt .mt.z{color:#c4cad1}
+.bt .ba{position:absolute;right:-6%;bottom:-6%;width:64%;height:auto;mix-blend-mode:multiply}
+.bt:first-child .ba{width:38%;right:3%;bottom:-8%}
+.bt.isicon .ba{width:42%;right:9%;bottom:9%;border-radius:22%;mix-blend-mode:normal;box-shadow:0 10px 20px -10px rgba(17,24,39,.4)}
+.bt.isicon:first-child .ba{width:26%;right:6%;bottom:12%}
+.bt.wide .ba{width:74%;right:13%;bottom:30%;mix-blend-mode:normal}
+.bt.wide:first-child .ba{width:44%;right:6%;bottom:34%}
+.bt .bo{position:absolute;right:12px;top:12px;z-index:1;font:700 11px/1 ui-monospace,Menlo,monospace;color:#4e5968;background:rgba(255,255,255,.85);padding:5px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(17,24,39,.06)}
+.bt .lk{position:absolute;left:12px;bottom:12px;right:auto;z-index:2;display:flex;gap:6px}
+.bt .lk a{width:30px;height:30px}
+.folders.enter .bcat{animation:sqPop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r)*.08s)}
+.folders.enter .bt{animation:sqPop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i)*.05s)}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.bcat{padding:12px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.folders.enter .bcat,.folders.enter .bt{animation:none}}
 </style>
 </head>
 <body>
@@ -497,7 +532,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 <section id="proj" hidden>
  <nav class="side" aria-label="프로젝트">
   <button class="logo" type="button" data-home><img src="innohi-logo.png" alt="이노하이" width="105" height="22"><span>QA</span></button>
-  <button class="home-btn" type="button" data-home>← 프로젝트 목록</button>
+  <button class="home-btn" type="button" data-home>← 처음 화면</button>
   <div id="side"></div>
   <div class="sfoot"><span id="who2"></span><span class="save" data-save></span></div>
  </nav>
@@ -619,6 +654,13 @@ const flipPlay=()=>{const F=flipFirst;flipFirst=null;if(!F||matchMedia('(prefers
 const drawHome=()=>{
  const allOpen=items.filter(i=>OPEN(i.status)),high=allOpen.filter(i=>i.sev==='높음').length;
  $('hsum').textContent=items.length?`열린 이슈 ${allOpen.length}개 · 높음 ${high}개`:'프로젝트 시트를 눌러 이슈를 등록하세요.';
+ {
+  const P=PJ,ao=P.reduce((a,p)=>a+openOf(p.k).length,0),ah=P.reduce((a,p)=>a+hotN(p.k),0);
+  $('hsum').textContent='프로젝트를 눌러 이슈 시트를 여세요.';
+  let gi=0;
+  $('folders').innerHTML=`<div class="bento">${CAT.map((c,ri)=>{const ps=PJ.filter(p=>p.cat===c.k);return `<section class="bcat" style="--r:${ri}" aria-label="${c.name}"><header class="bh"><span class="lg">${c.logo}</span><b>${c.name}</b><small>${ps.length}개</small></header><div class="btiles">${ps.map(p=>{const h=hotN(p.k),n=openOf(p.k).length;gi++;return `<div class="bt${p.wide?' wide':''}${p.logo?' isicon':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="--c:${p.c};--tint:${p.tint};--i:${gi}"><span class="bn">${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</span>${mline('담당',meta[p.k]?.owner)}${mline('서버',meta[p.k]?.server)}<img class="ba" src="${p.img}" alt="">${n?`<span class="bo">열림 ${n}</span>`:''}${lk(p)}</div>`}).join('')}</div></section>`}).join('')}</div>`;
+  flipFirst=null;return;
+ }
  if(!hcat){
   $('hsum').textContent='분류를 선택하세요.';
   $('folders').innerHTML=`<div class="pick">${CAT.map(pkHTML).join('')}</div>`;
@@ -699,10 +741,10 @@ const goHome=()=>{history.pushState(null,'',location.pathname+location.search);r
 /* events */
 $('folders').addEventListener('click',e=>{if(e.target.closest('a'))return;const pc=e.target.closest('[data-c]');if(pc){if(pc.dataset.c===hcat)return;flipCapture();location.hash='c-'+pc.dataset.c;return}if(e.target.closest('[data-back]')){flipCapture();goHome();return}const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
 ['mOwner','mServer'].forEach(id=>{const el=$(id);el.addEventListener('change',saveMeta);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}else if(e.key==='Escape'){fillMeta();el.blur()}})});
-$('folders').addEventListener('keydown',e=>{if(e.target.matches('.sq[data-k]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='p-'+e.target.dataset.k}});
+$('folders').addEventListener('keydown',e=>{if(e.target.matches('.sq[data-k],.bt[data-k]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='p-'+e.target.dataset.k}});
 $('rlist')&&$('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const it=items.find(i=>i.id===b.dataset.id);if(!it)return;pendingOpen=it.id;if(location.hash==='#p-'+it.project)route();else location.hash='p-'+it.project});
 $('side').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
-document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{const p=PJM[sel];if(p)location.hash='c-'+p.cat;else goHome()}));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',goHome));
 window.addEventListener('hashchange',route);
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(!b)return;const k=KP.find(x=>x[0]===b.dataset.kp);if(kpOn(k[0])){stf='';svf=''}else k[4]();drawKpis();drawPills();drawRows()});
 $('stf').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;stf=b.dataset.s;drawKpis();drawPills();drawRows()});
