@@ -432,6 +432,35 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
  .cgrp .crow{grid-template-columns:repeat(2,minmax(0,1fr));--u:calc((100cqw - var(--g))/200)}
 }
 @media(prefers-reduced-motion:reduce){.folders.enter .pk{animation:none}}
+/* ---------- category split: list slides left, projects glide in ---------- */
+.split{width:100%;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;max-width:1040px;margin:0 auto;text-align:left}
+.lcol{display:flex;flex-direction:column;gap:12px;position:sticky;top:24px}
+.lcol .cback{margin:0;align-self:flex-start}
+.pick.mini{grid-template-columns:minmax(0,1fr);gap:10px;max-width:none;margin:0}
+.pick.mini .pk{aspect-ratio:auto;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border-radius:18px;opacity:.55}
+.pick.mini .pk:hover{opacity:.9;transform:none}
+.pick.mini .pk.on{opacity:1;border-color:#191f28;box-shadow:0 0 0 1px #191f28,0 8px 20px rgba(17,24,39,.08)}
+.pick.mini .pk .cl{height:32px;margin:0 0 4px;justify-content:flex-start}
+.pick.mini .pk .cl img{width:104px}
+.pick.mini .pk b{font-size:15px}
+.pick.mini .pk small{font-size:12px;margin:0}
+.folders.enter .split .pk{animation:none}
+.rcol .cgrp{margin:0;max-width:calc(var(--n)*230px + (var(--n) - 1)*12px)}
+.rcol .chd{justify-content:flex-start}
+@keyframes glideIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.folders.enter .rcol .chd{animation:glideIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:.15s}
+.folders.enter .rcol .sq{animation:glideIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.22s + var(--i)*.08s)}
+@media(max-width:760px){
+ .split{grid-template-columns:minmax(0,1fr)}
+ .lcol{position:static}
+ .pick.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .pick.mini .pk{padding:10px;align-items:center;text-align:center;flex-direction:column}
+ .pick.mini .pk .cl{justify-content:center;height:24px}
+ .pick.mini .pk .cl img{width:76px}
+ .pick.mini .pk b{font-size:13px}
+ .pick.mini .pk small{display:none}
+ .rcol .cgrp{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -560,21 +589,30 @@ const fillMeta=()=>{if(!sel)return;const m=meta[sel]||{};if(document.activeEleme
 async function saveMeta(){if(!sel)return;const k=sel,cur=meta[k]||{},nx={owner:$('mOwner').value.trim(),server:$('mServer').value.trim()};if(nx.owner===(cur.owner||'')&&nx.server===(cur.server||''))return;meta={...meta,[k]:{...cur,...nx,updated:Date.now()}};
  if(!db){store.set('qa.meta',meta);toast('저장했습니다.');return}
  try{await db.collection('projects').doc(k).set(meta[k]);toast('저장했습니다.')}catch(e){meta={...meta,[k]:cur};fillMeta();toast('저장하지 못했습니다.')}}
+const pkHTML=(c,ri)=>{const ps=PJ.filter(p=>p.cat===c.k),hh=ps.reduce((a,p)=>a+hotN(p.k),0);return `<button type="button" class="pk${c.k===hcat?' on':''}" data-c="${c.k}" style="--r:${ri}" ${c.k===hcat?'aria-current="true"':''}><span class="cl">${c.logo}</span><b>${c.name}</b><small>프로젝트 ${ps.length}개${hh?` · <em>높음 ${hh}</em>`:''}</small></button>`};
+/* FLIP: category cards glide from their old spot to the new one */
+let flipFirst=null;
+const flipCapture=()=>{flipFirst={};document.querySelectorAll('#folders .pk').forEach(el=>flipFirst[el.dataset.c]=el.getBoundingClientRect())};
+const flipPlay=()=>{const F=flipFirst;flipFirst=null;if(!F||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('#folders .pk').forEach(el=>{const a=F[el.dataset.c];if(!a)return;const b=el.getBoundingClientRect();if(!b.width)return;
+  el.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})})};
 const drawHome=()=>{
  const allOpen=items.filter(i=>OPEN(i.status)),high=allOpen.filter(i=>i.sev==='높음').length;
  $('hsum').textContent=items.length?`열린 이슈 ${allOpen.length}개 · 높음 ${high}개`:'프로젝트 시트를 눌러 이슈를 등록하세요.';
  if(!hcat){
   $('hsum').textContent='분류를 선택하세요.';
-  $('folders').innerHTML=`<div class="pick">${CAT.map((c,ri)=>{const ps=PJ.filter(p=>p.cat===c.k),hh=ps.reduce((a,p)=>a+hotN(p.k),0);return `<button type="button" class="pk" data-c="${c.k}" style="--r:${ri}"><span class="cl">${c.logo}</span><b>${c.name}</b><small>프로젝트 ${ps.length}개${hh?` · <em>높음 ${hh}</em>`:''}</small></button>`}).join('')}</div>`;
-  return;
+  $('folders').innerHTML=`<div class="pick">${CAT.map(pkHTML).join('')}</div>`;
+  flipPlay();return;
  }
- $('folders').innerHTML=`<button type="button" class="cback" data-back>← 전체 분류</button>`+CAT.filter(c=>c.k===hcat).map((c,ri)=>{
+ const right=CAT.filter(c=>c.k===hcat).map((c,ri)=>{
   const ps=PJ.filter(p=>p.cat===c.k),o=ps.reduce((a,p)=>a+openOf(p.k).length,0),hh=ps.reduce((a,p)=>a+hotN(p.k),0);
   const card=`<h2 class="chd"><span class="cl">${c.logo}</span><span>${c.name}</span></h2>`;
   const tiles=ps.map((p,ti)=>{const mine=of(p.k),n=openOf(p.k).length,h=hotN(p.k),last=Math.max(0,...mine.map(i=>i.created||0));
    const sc=[['대기',0],['진행 중',1],['수정 완료',2],['재검증 통과',3]].map(([l,ix])=>{const v=mine.filter(i=>i.status===l).length;return `<span class="${v?'':'z'}" title="${l} ${v}건">${['대기','진행','수정','통과'][ix]} ${v}</span>`}).join('');
    return `<div class="sq${p.wide?' wide':''}" role="button" tabindex="0" aria-label="${esc(p.name)} 이슈 시트 열기" data-k="${p.k}" style="${icStyle(p)};--i:${ti+1}"><span class="sqt"><span class="ic" style="${icStyle(p)}">${icon(p)}</span></span><span class="sqb">${p.partner?`<img class="ptn" src="${p.partner}" alt="${p.partnerAlt}">`:''}<b>${esc(p.name)}${h?`<span class="hot">높음 ${h}</span>`:''}</b>${mline('담당',meta[p.k]?.owner)}${mline('서버',meta[p.k]?.server)}</span>${lk(p)}</div>`}).join('');
   return `<section class="cgrp" style="--r:${ri};--n:${Math.min(4,ps.length)}" aria-label="${c.name}">${card}<div class="crow">${tiles}</div></section>`}).join('');
+ $('folders').innerHTML=`<div class="split"><div class="lcol"><button type="button" class="cback" data-back>← 전체 분류</button><div class="pick mini">${CAT.map(pkHTML).join('')}</div></div><div class="rcol">${right}</div></div>`;
+ flipPlay();
  drawRecent();
 };
 /* (2)(3) recent + global search */
@@ -639,7 +677,7 @@ const route=()=>{
 const goHome=()=>{history.pushState(null,'',location.pathname+location.search);route()};
 
 /* events */
-$('folders').addEventListener('click',e=>{if(e.target.closest('a'))return;const pc=e.target.closest('[data-c]');if(pc){location.hash='c-'+pc.dataset.c;return}if(e.target.closest('[data-back]')){goHome();return}const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
+$('folders').addEventListener('click',e=>{if(e.target.closest('a'))return;const pc=e.target.closest('[data-c]');if(pc){if(pc.dataset.c===hcat)return;flipCapture();location.hash='c-'+pc.dataset.c;return}if(e.target.closest('[data-back]')){flipCapture();goHome();return}const b=e.target.closest('[data-k]');if(b)location.hash='p-'+b.dataset.k});
 ['mOwner','mServer'].forEach(id=>{const el=$(id);el.addEventListener('change',saveMeta);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}else if(e.key==='Escape'){fillMeta();el.blur()}})});
 $('folders').addEventListener('keydown',e=>{if(e.target.matches('.sq[data-k]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='p-'+e.target.dataset.k}});
 $('rlist')&&$('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const it=items.find(i=>i.id===b.dataset.id);if(!it)return;pendingOpen=it.id;if(location.hash==='#p-'+it.project)route();else location.hash='p-'+it.project});
