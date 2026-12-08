@@ -532,6 +532,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .bt .lk a{box-shadow:none;background:rgba(17,24,39,.05)}
 .bt .lk a:hover{background:#191f28}
 .bt.isicon .ba{box-shadow:none}
+.bt .mt{max-width:100%;display:block;width:fit-content;padding-right:8px}
 </style>
 </head>
 <body>
@@ -598,7 +599,7 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 const PJ=[
  {k:'jeju',web:'https://dashddokddok.safe-hi.xyz',gh:'https://github.com/INNO-HI/jeju',cat:'dgu',name:'제주안부똑똑',c:'#f08a1c',tint:'#fff3e6',img:'img/logo-dgu.svg',logo:1},
  {k:'bandion',web:'http://223.195.254.101/care/',gh:'https://github.com/INNO-HI/bandion-db-dashboard',cat:'dgu',name:'반디온',c:'#1fa6bb',tint:'#e6f8fa',img:'img/logo-kepco.svg',logo:1},
- {k:'fish',web:'',gh:'https://github.com/INNO-HI/salmon-ras-2026',cat:'dgu',name:'양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/icon-fish.png',logo:1},
+ {k:'fish',web:'',gh:'https://github.com/INNO-HI/salmon-ras-2026',cat:'dgu',name:'스마트양식장',c:'#1e88c9',tint:'#e6f4fb',img:'img/icon-fish.svg',logo:1},
  {k:'night',web:'https://apps.apple.com/kr/app/id6767172547',gh:'https://github.com/khwee2000/if-night',cat:'out',name:'밤이면',c:'#191f28',tint:'#eef0f4',img:'img/logo-night.png',logo:1},
  {k:'golf',web:'https://golfgonggam.com',gh:'',cat:'out',name:'골프 공감',c:'#2f9e5b',tint:'#e8f7ec',img:'img/logo-golf.png',logo:1},
  {k:'welfare',web:'https://welfare.flareon078.com/',gh:'https://github.com/INNO-HI/welfare-agent',cat:'ssis',name:'복지 AI AGENT',c:'#0059a5',tint:'#e8f1fb',img:'img/welfare-operator.png'},
@@ -656,7 +657,7 @@ const GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const GHI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
 const lk=p=>(p.web||p.gh)?`<span class="lk">${p.web?`<a href="${p.web}" target="_blank" rel="noopener" title="웹페이지 바로가기" aria-label="${esc(p.name)} 웹페이지">${GLOBE}</a>`:''}${p.gh?`<a href="${p.gh}" target="_blank" rel="noopener" title="GitHub 바로가기" aria-label="${esc(p.name)} GitHub">${GHI}</a>`:''}</span>`:'';
 const mline=(l,v)=>`<span class="mt${v?'':' z'}"><i>${l}</i>${v?esc(v):'미입력'}</span>`;
-const DEFMETA={jeju:{owner:'이준학'},night:{owner:'이준학'},golf:{owner:'김민수'}},mt=k=>{const d=DEFMETA[k]||{},m=meta[k]||{};return {...d,...m,owner:m.owner||d.owner||'',server:m.server||d.server||''}};
+const DEFMETA={jeju:{owner:'이준학',server:'동국대 다향관'},night:{owner:'이준학'},golf:{owner:'김민수'}},mt=k=>{const d=DEFMETA[k]||{},m=meta[k]||{};return {...d,...m,owner:m.owner||d.owner||'',server:m.server||d.server||''}};
 const fillMeta=()=>{if(!sel)return;const m=mt(sel)||{};if(document.activeElement!==$('mOwner'))$('mOwner').value=m.owner||'';if(document.activeElement!==$('mServer'))$('mServer').value=m.server||''};
 async function saveMeta(){if(!sel)return;const k=sel,cur=mt(k),nx={owner:$('mOwner').value.trim(),server:$('mServer').value.trim()};if(nx.owner===(cur.owner||'')&&nx.server===(cur.server||''))return;meta={...meta,[k]:{...cur,...nx,updated:Date.now()}};
  if(!db){store.set('qa.meta',meta);toast('저장했습니다.');return}
