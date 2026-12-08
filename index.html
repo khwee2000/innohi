@@ -516,6 +516,14 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.bcat{padding:12px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.folders.enter .bcat,.folders.enter .bt{animation:none}}
+/* logo without frame, all tiles square */
+.bh .lg{height:auto;padding:0;border:0;background:none;border-radius:0}
+.bh .lg img{height:auto;width:104px}
+.bh{gap:14px}
+.bt:first-child{grid-column:auto;aspect-ratio:1}
+.bt:first-child .ba{width:64%;right:-6%;bottom:-6%}
+.bt.isicon:first-child .ba{width:42%;right:9%;bottom:9%}
+.bt.wide:first-child .ba,.bt.wide .ba{width:74%;right:13%;bottom:34%}
 </style>
 </head>
 <body>
