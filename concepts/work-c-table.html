@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작업 화면 시안 C · 표 단순화</title>
+<link rel="stylesheet" href="work.css"><style>
+.main{min-width:0;height:100vh;overflow:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 32px 100px}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.hd .i{width:40px;height:40px;border-radius:12px;background:var(--t);display:grid;place-items:center;overflow:hidden}.hd .i img{width:72%;height:72%;object-fit:contain}
+.hd h1{margin:0;font-size:22px;letter-spacing:-.03em}
+.hd .own{font-size:12.5px;color:#8b95a1;font-weight:600}
+.hd .sp{flex:1}.hd .search{width:240px}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.bar .chip{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;color:#8b95a1}
+.bar .chip.on{background:#191f28;color:#fff}
+.bar .chip small{margin-left:4px;opacity:.6}
+.bar .sp{flex:1}
+.bar select{border:0;background:#f2f4f6;border-radius:999px;padding:7px 12px;font-weight:700;font-size:12.5px;color:#4e5968}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:12px;color:#8b95a1;font-weight:700;text-align:left;padding:8px 12px;border-bottom:1px solid #eef0f3}
+td{padding:0 12px;height:50px;border-bottom:1px solid #f4f5f7;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#f9fafb}
+tbody tr.on td{background:#eef5ff}
+td.t{font-weight:600}td.t .dot{margin-right:10px;vertical-align:1px}
+td .cm{font-size:11.5px;color:#8b95a1;font-weight:600;margin-left:6px}
+tr.newr td{background:#fff;padding:0 6px}
+tr.newr input{width:100%;border:0;outline:none;height:46px;padding:0 10px;font-size:14px;border-radius:10px}
+tr.newr input:focus{box-shadow:inset 0 0 0 2px #191f28}
+tr.newr td{border-bottom:1px solid #eef0f3}
+.stb{border:0;background:none;padding:0}
+.menu{position:fixed;z-index:30;background:#fff;border-radius:12px;box-shadow:0 12px 32px -8px rgba(17,24,39,.3),0 0 0 1px #eceef1;padding:5px;display:flex;flex-direction:column;gap:2px}
+.menu button{border:0;background:none;text-align:left;padding:7px 9px;border-radius:8px}.menu button:hover{background:#f2f4f6}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.18);opacity:0;pointer-events:none;transition:.2s;z-index:20}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;visibility:hidden;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:21}.sheet.on{transform:none;visibility:visible;box-shadow:-20px 0 50px -20px rgba(17,24,39,.3)}
+.foot{font-size:12px;color:#b0b8c1;margin-top:12px}
+</style></head><body>
+<div class="app"><nav class="side"></nav><div class="main"><div class="wrap"><div class="hd"><span class="i" id="pi"></span><div><h1 id="pt"></h1><div class="own" id="own"></div></div><span class="sp"></span><label class="search">🔍<input id="q" placeholder="검색"><span class="kbd">/</span></label></div>
+<div class="bar" id="bar"></div>
+<table><colgroup><col><col style="width:120px"><col style="width:150px"><col style="width:110px"><col style="width:90px"></colgroup><thead><tr><th>이슈</th><th>상태</th><th>환경</th><th>담당</th><th>등록</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="foot">행을 누르면 상세 · 상태 배지를 누르면 바로 변경 · N 새 이슈</div></div></div></div><div class="ov" id="ov"></div><aside class="sheet" id="sh"></aside>
+<script src="data.js"></script><script src="work.js"></script><script>
+let f='open',q='',who='';const F=[['open','열림',i=>QA.OPEN(i.status)],['대기','대기',i=>i.status==='대기'],['진행 중','진행 중',i=>i.status==='진행 중'],['수정 완료','검증 필요',i=>i.status==='수정 완료'],['closed','닫힘',i=>!QA.OPEN(i.status)]];
+function render(soft){const p=W.proj(),all=W.list();$('#pt').textContent=p.name;$('#pi').style.setProperty('--t',p.tint);$('#pi').innerHTML=`<img src="${p.img}" alt="">`;$('#own').textContent='담당 이준학 · 서버 동국대 다향관';
+ const ws=[...new Set(all.map(i=>i.who).filter(Boolean))];
+ $('#bar').innerHTML=F.map(([k,t,fn])=>`<button class="chip${k===f?' on':''}" data-f="${k}">${t}<small>${all.filter(fn).length}</small></button>`).join('')+`<span class="sp"></span><select id="who"><option value="">담당 전체</option>${ws.map(w=>`<option${w===who?' selected':''}>${w}</option>`).join('')}</select>`;
+ const fn=F.find(x=>x[0]===f)[2],L=all.filter(fn).filter(i=>(!who||i.who===who)&&(!q||(i.title+i.env+i.who).toLowerCase().includes(q))).sort((a,b)=>'높음보통낮음'.indexOf(a.sev)-'높음보통낮음'.indexOf(b.sev)||b.created-a.created);
+ $('#tb').innerHTML=`<tr class="newr"><td colspan="5"><form id="nf"><input id="nt" placeholder="+ 새 이슈 제목을 쓰고 Enter"></form></td></tr>`+L.map(i=>`<tr data-id="${i.id}" class="${W.cur===i?'on':''}"><td class="t">${W.sev(i.sev)}${QA.esc(i.title)}${i.notes.length?`<span class="cm">💬${i.notes.length}</span>`:''}</td><td><button class="stb" data-st="${i.id}">${W.pill(i.status)}</button></td><td class="muted">${QA.esc(i.env)}</td><td>${W.av(i.who)} <span style="font-size:12.5px;color:#4e5968">${i.who||''}</span></td><td class="muted">${QA.rel(i.created)}</td></tr>`).join('');
+ $('#nf').onsubmit=e=>{e.preventDefault();const v=$('#nt').value.trim();if(!v)return;W.add(v);W.toast('등록했어요');setTimeout(()=>$('#nt').focus())};
+ if(!soft&&W.cur&&$('#sh').classList.contains('on'))W.detail($('#sh'),W.cur,{close})}
+const open=it=>{W.cur=it;W.detail($('#sh'),it,{close});$('#sh').classList.add('on');$('#ov').classList.add('on');render(1)};
+const close=()=>{$('#sh').classList.remove('on');$('#ov').classList.remove('on');W.cur=null;render(1)};
+W.on(render);W.side();W.switcher('work-c-table.html');render();
+$('#ov').onclick=close;
+$('#bar').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;render(1)}};$('#bar').onchange=e=>{who=e.target.value;render(1)};
+$('#q').oninput=e=>{q=e.target.value.toLowerCase();render(1)};
+const menu=(btn,it)=>{document.querySelector('.menu')?.remove();const m=document.createElement('div');m.className='menu';const r=btn.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=(r.bottom+4)+'px';m.innerHTML=QA.ST.map(s=>`<button data-s="${s[0]}">${W.pill(s[0])}</button>`).join('');document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-s]');if(b){W.setStatus(it,b.dataset.s);m.remove()}};setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}))};
+$('#tb').onclick=e=>{const s=e.target.closest('[data-st]');if(s){e.stopPropagation();menu(s,QA.issues.find(i=>i.id===s.dataset.st));return}const r=e.target.closest('tr[data-id]');if(r)open(QA.issues.find(i=>i.id===r.dataset.id))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='n'){e.preventDefault();$('#nt').focus()}if(e.key==='/'){e.preventDefault();$('#q').focus()}});
+</script></body></html>

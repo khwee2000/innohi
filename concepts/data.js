@@ -17,3 +17,29 @@ window.QA={
  ]
 };
 QA.of=k=>QA.projects.filter(p=>p.cat===k);
+
+// 작업 화면 시안용 예시 이슈
+(()=>{const n=Date.now(),h=3600e3,d=24*h;let i=0;const m=(p,title,status,sev,who,env,ago,type,steps,notes)=>({id:'i'+(++i),p,title,status,sev,who,env,created:n-ago,type:type||'버그',steps:steps||'1. 앱 실행\n2. 로그인\n3. 홈 진입\n\n기대 결과: 홈 화면 표시\n실제 결과: 빈 화면',notes:notes||[]});
+QA.issues=[
+ m('jeju','로그인 후 홈 화면이 빈 화면으로 보임','대기','높음','이준학','iOS 17 · Safari',2*h,'버그','',[{who:'김민수',x:'iOS 17.2에서만 재현돼요',t:n-h}]),
+ m('jeju','음성 녹음 업로드 실패 (5MB 이상)','대기','높음','','iOS 16',2*d),
+ m('jeju','어르신 목록 정렬이 이름순이 아님','진행 중','보통','김민수','Chrome 131',1*d),
+ m('jeju','대시보드 그래프 날짜가 하루씩 밀려요','진행 중','보통','이준학','Chrome 131',3*d),
+ m('jeju','알림 문구 오타 수정','수정 완료','낮음','이준학','Android 14',3*d,'개선'),
+ m('jeju','안부 전화 통계 CSV 다운로드','재검증 통과','보통','김민수','Chrome',5*d,'개선'),
+ m('jeju','다크모드 글자 대비 부족','보류','낮음','','',9*d,'개선'),
+ m('bandion','센서 값이 0으로 고정됨','대기','높음','','Chrome',5*h),
+ m('welfare','상담 요약이 영어로 나옴','진행 중','보통','','Chrome',1*d),
+ m('welfare','첫 응답이 10초 이상 걸림','대기','보통','','',2*d),
+ m('lone','오탐 알림 반복 발송','대기','높음','','',6*h),
+ m('night','결제 후 영수증 미발송','대기','높음','이준학','iOS 18',4*h),
+ m('night','지도 핀 위치 어긋남','진행 중','보통','이준학','Android 14',2*d),
+ m('night','장바구니 수량 0 허용','수정 완료','낮음','','Chrome',3*d),
+ m('night','푸시 알림 두 번 옴','대기','보통','','iOS 18',1*d)
+];})();
+QA.ST=[['대기','#f2f4f6','#4e5968'],['진행 중','#e8f0ff','#2f74e6'],['수정 완료','#f0ebfb','#6b4fbb'],['재검증 통과','#e6f7ed','#1f8a4c'],['보류','#fff4e0','#b26a00']];
+QA.STM=Object.fromEntries(QA.ST.map(s=>[s[0],s]));
+QA.SV={'높음':'#e5484d','보통':'#f59f00','낮음':'#adb5bd'};
+QA.OPEN=s=>s!=='재검증 통과'&&s!=='보류';
+QA.rel=t=>{const s=(Date.now()-t)/1000;return s<3600?Math.max(1,Math.round(s/60))+'분 전':s<86400?Math.round(s/3600)+'시간 전':Math.round(s/86400)+'일 전'};
+QA.esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

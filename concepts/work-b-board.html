@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작업 화면 시안 B · 칸반 보드</title>
+<link rel="stylesheet" href="work.css"><style>
+.main{display:flex;flex-direction:column;min-width:0;height:100vh;background:#fafbfc}
+.hd{display:flex;align-items:center;gap:12px;padding:18px 24px 14px;background:#fff;border-bottom:1px solid #eef0f3;flex-wrap:wrap}
+.hd .i{width:36px;height:36px;border-radius:10px;background:var(--t);display:grid;place-items:center;overflow:hidden}.hd .i img{width:72%;height:72%;object-fit:contain}
+.hd h1{margin:0;font-size:20px;letter-spacing:-.03em}
+.hd .sum{font-size:12.5px;color:#8b95a1;font-weight:600}
+.hd .sp{flex:1}.hd .search{width:220px}
+.who{display:flex;gap:2px;align-items:center}
+.who button{border:0;background:none;padding:2px;border-radius:50%;opacity:.45}.who button.on{opacity:1;box-shadow:0 0 0 2px #191f28}
+.who .lab{font-size:12px;color:#8b95a1;font-weight:700;margin-right:4px}
+.board{flex:1;display:grid;grid-template-columns:repeat(4,minmax(220px,1fr)) 150px;gap:14px;padding:18px 24px 90px;overflow:auto;align-items:start}
+.col{background:#f2f4f6;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:180px;transition:background .15s}
+.col.drop{background:#e8f0ff;box-shadow:inset 0 0 0 2px #3182f6}
+.col h3{margin:2px 4px 4px;font-size:13px;display:flex;align-items:center;gap:6px}
+.col h3 small{color:#8b95a1;font-weight:700}
+.col h3 .dot{--v:var(--c)}
+.card{background:#fff;border-radius:12px;padding:11px 12px;box-shadow:0 1px 2px rgba(17,24,39,.06),0 0 0 1px #eceef1;cursor:grab;display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--v)}
+.card:hover{box-shadow:0 6px 16px -8px rgba(17,24,39,.25),0 0 0 1px #d1d6db}
+.card.on{box-shadow:0 0 0 2px #3182f6}
+.card.drag{opacity:.4}
+.card .tt{font-weight:600;font-size:13.5px;line-height:1.45}
+.card .ft{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#8b95a1}
+.card .ft .av{margin-left:auto}
+.add{border:0;background:none;text-align:left;color:#8b95a1;font-weight:700;font-size:13px;padding:6px 6px;border-radius:8px}
+.add:hover{background:#e5e8eb;color:#191f28}
+.addf input{width:100%;border:0;border-radius:10px;padding:10px 11px;outline:none;box-shadow:0 0 0 2px #191f28;font-size:13.5px}
+.col.mini{background:transparent;box-shadow:inset 0 0 0 1.5px dashed #e5e8eb;border:1.5px dashed #e5e8eb}
+.col.mini .card{opacity:.7}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.18);opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;visibility:hidden;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:21}
+.sheet.on{transform:none;visibility:visible;box-shadow:-20px 0 50px -20px rgba(17,24,39,.3)}
+.hint{font-size:12px;color:#b0b8c1;padding:0 24px}
+</style></head><body>
+<div class="app"><nav class="side"></nav><div class="main"><div class="hd"><span class="i" id="pi"></span><div><h1 id="pt"></h1><div class="sum" id="sum"></div></div><span class="sp"></span><div class="who" id="who"></div><label class="search">🔍<input id="q" placeholder="검색"></label></div>
+<div class="board" id="bd"></div></div></div><div class="ov" id="ov"></div><aside class="sheet" id="sh"></aside>
+<script src="data.js"></script><script src="work.js"></script><script>
+let q='',who='';const COLS=['대기','진행 중','수정 완료','재검증 통과'];let adding=null;
+function render(soft){const p=W.proj(),all=W.list();$('#pt').textContent=p.name;$('#pi').style.setProperty('--t',p.tint);$('#pi').innerHTML=`<img src="${p.img}" alt="">`;
+ const op=all.filter(i=>QA.OPEN(i.status));$('#sum').textContent=`열린 이슈 ${op.length} · 높음 ${op.filter(i=>i.sev==='높음').length} · 카드를 끌어서 상태를 바꿔요`;
+ const ws=[...new Set(all.map(i=>i.who).filter(Boolean))];$('#who').innerHTML='<span class="lab">담당</span>'+ws.map(w=>`<button data-w="${w}" class="${!who||who===w?'on':''}">${W.av(w)}</button>`).join('');
+ const L=all.filter(i=>(!who||i.who===who)&&(!q||(i.title+i.env).toLowerCase().includes(q)));
+ const card=i=>`<div class="card${W.cur===i?' on':''}" draggable="true" data-id="${i.id}" style="--v:${QA.SV[i.sev]}"><div class="tt">${QA.esc(i.title)}</div><div class="ft">${i.env?QA.esc(i.env)+' · ':''}${QA.rel(i.created)}${i.notes.length?' · 💬'+i.notes.length:''}${W.av(i.who)}</div></div>`;
+ $('#bd').innerHTML=COLS.map(s=>{const g=L.filter(i=>i.status===s).sort((a,b)=>'높음보통낮음'.indexOf(a.sev)-'높음보통낮음'.indexOf(b.sev));return `<div class="col" data-col="${s}"><h3><span class="dot" style="--c:${QA.STM[s][2]}"></span>${s}<small>${g.length}</small></h3>${g.map(card).join('')}${s==='대기'?(adding?'<form class="addf"><input placeholder="제목 쓰고 Enter" autofocus></form>':'<button class="add" data-add>+ 이슈 추가</button>'):''}</div>`}).join('')+`<div class="col mini" data-col="보류"><h3>보류<small>${L.filter(i=>i.status==='보류').length}</small></h3>${L.filter(i=>i.status==='보류').map(card).join('')}</div>`;
+ const f=$('.addf');if(f){const inp=f.querySelector('input');inp.focus();f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){W.add(v);W.toast('대기에 추가했어요')}};inp.onblur=()=>{adding=null;setTimeout(()=>render(1),100)}}
+ if(!soft&&W.cur&&$('#sh').classList.contains('on'))W.detail($('#sh'),W.cur,{close})}
+const open=it=>{W.cur=it;W.detail($('#sh'),it,{close});$('#sh').classList.add('on');$('#ov').classList.add('on');render(1)};
+const close=()=>{$('#sh').classList.remove('on');$('#ov').classList.remove('on');W.cur=null;render(1)};
+W.on(render);W.side();W.switcher('work-b-board.html');render();
+$('#ov').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='n'&&!e.target.closest('input,textarea,[contenteditable]')){e.preventDefault();adding=1;render(1)}});
+$('#q').oninput=e=>{q=e.target.value.toLowerCase();render(1)};
+$('#who').onclick=e=>{const b=e.target.closest('[data-w]');if(b){who=who===b.dataset.w?'':b.dataset.w;render(1)}};
+$('#bd').onclick=e=>{if(e.target.closest('[data-add]')){adding=1;render(1);return}const c=e.target.closest('.card');if(c)open(QA.issues.find(i=>i.id===c.dataset.id))};
+let dragId=null;$('#bd').ondragstart=e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move'};
+$('#bd').ondragover=e=>{const col=e.target.closest('[data-col]');if(!col)return;e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('drop',x===col))};
+$('#bd').ondrop=e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();const it=QA.issues.find(i=>i.id===dragId);dragId=null;W.setStatus(it,col.dataset.col)};
+$('#bd').ondragend=()=>{dragId=null;document.querySelectorAll('.col').forEach(x=>x.classList.remove('drop'));render(1)};
+</script></body></html>
