@@ -1,0 +1,132 @@
+// 이슈 상세 시안 4종: ?detail=1..4
+(()=>{const D=+(new URLSearchParams(location.search).get('detail')||0);if(!D)return;
+const css=document.createElement('style');css.textContent=`
+.sw3{position:fixed;left:50%;bottom:106px;transform:translateX(-50%);z-index:50;display:flex;gap:3px;padding:4px;background:#fff;border-radius:14px;box-shadow:0 12px 32px -10px rgba(0,0,0,.3),0 0 0 1px #e5e8eb}
+.sw3 a{color:#6b7684;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap}.sw3 a.on{background:#3182f6;color:#fff}.sw3 span{color:#b0b8c1;font-size:11.5px;font-weight:700;padding:8px 6px 8px 10px}
+.ed{outline:none;border-radius:8px}.ed:hover{background:#f7f8fa}.ed:focus{background:#fff;box-shadow:0 0 0 2px #3182f6}
+.chip{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;background:#f2f4f6;color:#4e5968;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.chip:hover{box-shadow:inset 0 0 0 1.5px #d1d6db}
+.chip .dot{width:8px;height:8px}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.feed li{display:flex;gap:10px;font-size:13.5px;line-height:1.55}
+.feed .bub{background:#f7f8fa;border-radius:14px;padding:9px 13px;flex:1}.feed .bub b{font-size:12.5px;margin-right:6px}.feed time{font-size:11.5px;color:#b0b8c1}
+.feed li.ev{font-size:12.5px;color:#8b95a1;align-items:center}.feed li.ev::before{content:"";width:24px;display:grid;place-items:center;height:2px;background:#e5e8eb;border-radius:2px;flex:none}
+.cbox{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.cbox textarea{flex:1;border:0;background:#f2f4f6;border-radius:12px;padding:10px 12px;resize:none;min-height:42px;outline:none;font-size:13.5px}.cbox textarea:focus{background:#fff;box-shadow:0 0 0 2px #3182f6}
+.stepsv{white-space:pre-wrap;line-height:1.75;font-size:14px;color:#333d4b;padding:12px 14px;min-height:80px}
+.lab{font-size:12px;font-weight:800;color:#8b95a1;margin:0 0 8px;letter-spacing:.01em}
+/* D1 */
+.d1{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:#fff;z-index:21;box-shadow:-24px 0 60px -24px rgba(17,24,39,.35);display:flex;flex-direction:column;animation:d1in .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes d1in{from{transform:translateX(40px);opacity:0}}
+.d1 .top{display:flex;align-items:center;gap:6px;padding:12px 16px;color:#8b95a1;font-size:12.5px;font-weight:600}.d1 .top .sp{flex:1}
+.d1 .top button{border:0;background:none;width:32px;height:32px;border-radius:9px;font-size:15px;color:#6b7684}.d1 .top button:hover{background:#f2f4f6}
+.d1 .bd{flex:1;overflow:auto;padding:8px 40px 40px}
+.d1 h1{font-size:26px;letter-spacing:-.035em;line-height:1.3;margin:6px 0 14px;padding:2px 4px;margin-left:-4px}
+.d1 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.d1 .props{display:grid;grid-template-columns:90px 1fr;gap:4px 8px;margin:-10px 0 26px;font-size:13.5px}.d1 .props dt{color:#8b95a1;padding:7px 0}.d1 .props dd{margin:0;padding:7px 8px;border-radius:8px}
+.d1 .stepsv{background:none;padding:2px 4px;margin:0 -4px 28px}
+.d1 .nextbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid #f2f4f6;background:#fff}
+.d1 .nextbar .sp{flex:1}
+/* D2 */
+.d2w{position:fixed;inset:0;z-index:21;display:grid;place-items:center;padding:28px;background:rgba(17,24,39,.32);backdrop-filter:blur(4px)}
+.d2{width:min(960px,100%);height:min(680px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 80px -20px rgba(17,24,39,.45);display:grid;grid-template-columns:1fr 280px;overflow:hidden;animation:obPop .3s cubic-bezier(.16,1,.3,1)}
+@keyframes obPop{from{transform:scale(.97);opacity:0}}
+.d2 .l{overflow:auto;padding:26px 32px}
+.d2 .l .crumb{font-size:12.5px;color:#8b95a1;font-weight:600;margin-bottom:8px}
+.d2 h1{font-size:24px;letter-spacing:-.03em;margin:0 0 18px;padding:2px 4px;margin-left:-4px}
+.d2 .stepsv{background:#f7f8fa;border-radius:14px;margin-bottom:26px}
+.d2 .r{background:#fafbfc;border-left:1px solid #eef0f3;padding:18px 18px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.d2 .r .x{align-self:flex-end;border:0;background:#eef0f3;width:32px;height:32px;border-radius:10px;margin:-4px -4px -10px 0}
+.d2 .vs{display:flex;flex-direction:column;gap:3px}
+.d2 .vs button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;color:#8b95a1;display:flex;align-items:center;gap:8px}
+.d2 .vs button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #d1d6db;flex:none;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+.d2 .vs button.done{color:#4e5968}.d2 .vs button.done i{background:#2f74e6;box-shadow:none}
+.d2 .vs button.cur{background:var(--b);color:var(--c)}.d2 .vs button.cur i{box-shadow:inset 0 0 0 5px var(--c)}
+.d2 .vs button:hover{background:#f2f4f6}
+.d2 .kv{display:grid;grid-template-columns:56px 1fr;gap:10px 8px;font-size:13px;align-items:center}.d2 .kv dt{color:#8b95a1;font-weight:600}.d2 .kv dd{margin:0;display:flex;gap:4px;flex-wrap:wrap}
+.d2 .kv .sv{border:0;border-radius:8px;padding:5px 9px;font:inherit;font-size:12px;font-weight:700;background:#fff;box-shadow:inset 0 0 0 1px #e5e8eb;color:#6b7684}.d2 .kv .sv.on{background:var(--v);color:#fff;box-shadow:none}
+.d2 .acts{margin-top:auto;display:flex;gap:6px}.d2 .acts .btn{flex:1;font-size:12.5px;padding:8px}
+/* D3 */
+tr.xrow td{background:#fafbfc!important;padding:0!important;height:auto!important;border-bottom:1px solid #eef0f3!important;cursor:default;white-space:normal}
+.d3{display:grid;grid-template-columns:1fr 300px;gap:24px;padding:18px 22px 20px 34px;animation:d3in .2s ease}
+@keyframes d3in{from{opacity:0;transform:translateY(-6px)}}
+.d3 .stepsv{padding:0;min-height:0;font-size:13.5px}
+.d3 .side3{display:flex;flex-direction:column;gap:12px}
+.d3 .row3{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}.d3 .row3 b{width:46px;color:#8b95a1;font-weight:700}
+.d3 .nx{display:flex;gap:6px;margin-top:4px}.d3 .nx .btn{font-size:12.5px;padding:8px 12px}
+.d3 .feed{margin-top:14px}.d3 .feed li{font-size:13px}
+tbody tr.open td{background:#eef5ff!important}
+/* D4 */
+.d4{max-width:1000px;margin:0 auto;padding:22px 32px 140px;animation:d3in .2s ease}
+.d4 .bc{display:flex;align-items:center;gap:8px;font-size:13px;color:#8b95a1;font-weight:600;margin-bottom:18px}
+.d4 .bc button{border:0;background:#f2f4f6;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;color:#4e5968}
+.d4 .bc .sp{flex:1}.d4 .bc .nav button{padding:7px 11px}
+.d4 h1{font-size:30px;letter-spacing:-.04em;margin:0 0 6px;padding:2px 4px;margin-left:-4px}
+.d4 .meta{font-size:13px;color:#8b95a1;margin-bottom:26px;display:flex;gap:8px;align-items:center}
+.d4 .track{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:30px;position:relative}
+.d4 .track button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;position:relative;padding:0 6px;cursor:pointer}
+.d4 .track button::before{content:"";position:absolute;top:17px;left:-50%;right:50%;height:3px;background:#eef0f3;z-index:0}
+.d4 .track button:first-child::before{display:none}
+.d4 .track button.done::before,.d4 .track button.cur::before{background:#3182f6}
+.d4 .track i{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #e5e8eb;display:grid;place-items:center;font-style:normal;font-weight:800;color:#b0b8c1;font-size:13px}
+.d4 .track .done i{background:#3182f6;box-shadow:none;color:#fff}
+.d4 .track .cur i{box-shadow:inset 0 0 0 3px #3182f6,0 0 0 6px #e8f0ff;color:#3182f6}
+.d4 .track b{font-size:13.5px;color:#8b95a1}.d4 .track .cur b,.d4 .track .done b{color:#191f28}
+.d4 .track small{font-size:11.5px;color:#b0b8c1;min-height:14px}
+.d4 .track button:hover i{box-shadow:inset 0 0 0 3px #3182f6}
+.d4 .grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.d4 .card{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #eef0f3;padding:18px 20px}
+.d4 .card+.card{margin-top:18px}
+.d4 .kv{display:grid;grid-template-columns:60px 1fr;gap:12px 8px;font-size:13.5px;align-items:center}.d4 .kv dt{color:#8b95a1;font-weight:600;font-size:12.5px}.d4 .kv dd{margin:0;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.d4 .kv .sv{border:0;border-radius:8px;padding:5px 9px;font:inherit;font-size:12px;font-weight:700;background:#f2f4f6;color:#6b7684}.d4 .kv .sv.on{background:var(--v);color:#fff}
+`;document.head.appendChild(css);
+const E=QA.esc,FLOW=['대기','진행 중','수정 완료','재검증 통과'];
+const feed=it=>{const ev=[{t:it.created,h:`<li class="ev">등록됨 · ${QA.rel(it.created)}</li>`},...(it.ev||[]).map(e=>({t:e.t,h:`<li class="ev">상태 ${e.x} · ${QA.rel(e.t)}</li>`})),...it.notes.map(n=>({t:n.t,h:`<li>${W.av(n.who)}<div class="bub"><b>${n.who}</b><time>${QA.rel(n.t)}</time><br>${E(n.x)}</div></li>`}))].sort((a,b)=>a.t-b.t);return `<ul class="feed">${ev.map(e=>e.h).join('')}</ul><div class="cbox"><textarea placeholder="메모 남기기 · Enter" rows="1" data-note></textarea><button class="btn pri" data-note-add>추가</button></div>`};
+const next=it=>{const i=FLOW.indexOf(it.status);return i>=0&&i<3?FLOW[i+1]:null};
+const bind=(root,it,rerender)=>{
+ root.querySelectorAll('[data-ed]').forEach(el=>{el.oninput=()=>{it[el.dataset.ed]=el.innerText;W.emit(1)}});
+ const ta=root.querySelector('[data-note]');const add=()=>{const x=ta.value.trim();if(!x)return;it.notes.push({who:'이준학',x,t:Date.now()});rerender();W.emit(1)};
+ if(ta)ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();add()}};
+ root.onclick=e=>{const t=e.target;if(t.closest('[data-note-add]'))return add();
+  const st=t.closest('[data-st]');if(st){W.setStatus(it,st.dataset.st);rerender();return}
+  const sv=t.closest('[data-sv]');if(sv){it.sev=sv.dataset.sv;rerender();W.emit(1);return}
+  const ch=t.closest('[data-cycle]');if(ch){const k=ch.dataset.cycle,o=k==='sev'?['높음','보통','낮음']:k==='type'?['버그','개선','테스트 케이스']:QA.ST.map(s=>s[0]);it[k]=o[(o.indexOf(it[k])+1)%o.length];if(k==='status'){(it.ev=it.ev||[]).push({t:Date.now(),x:'→ '+it.status})}rerender();W.emit(1);return}
+  if(t.closest('[data-close]'))close()}};
+let host=null,cur=null;
+const close=()=>{if(host){host.remove();host=null}cur=null;W.cur=null;document.querySelectorAll('tr.open').forEach(r=>r.classList.remove('open'));if(D===4){document.querySelector('.wrap').hidden=false}W.emit(1)};
+const R={
+1(it){return `<div class="top"><span>${E(W.proj().name)} / 이슈</span><span class="sp"></span><button title="링크">🔗</button><button title="더보기">⋯</button><button data-close title="닫기">✕</button></div><div class="bd">
+ <h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1>
+ <div class="chips"><button class="chip" data-cycle="status" style="background:${QA.STM[it.status][1]};color:${QA.STM[it.status][2]}">${it.status} ▾</button><button class="chip" data-cycle="sev">${W.sev(it.sev)}${it.sev}</button><button class="chip">${W.av(it.who)}${it.who||'담당자 없음'}</button><button class="chip" data-cycle="type">${it.type}</button></div>
+ <dl class="props"><dt>환경</dt><dd class="ed" contenteditable data-ed="env">${E(it.env)||'<span class="muted">비어 있음</span>'}</dd><dt>등록</dt><dd>${QA.rel(it.created)}</dd></dl>
+ <div class="lab">재현 절차·내용</div><div class="stepsv ed" contenteditable data-ed="steps">${E(it.steps)}</div>
+ <div class="lab">기록·메모</div>${feed(it)}</div>
+ <div class="nextbar"><span class="muted" style="font-size:12.5px">고치면 바로 저장돼요</span><span class="sp"></span>${next(it)?`<button class="btn pri" data-st="${next(it)}">'${next(it)}'(으)로 넘기기 →</button>`:''}</div>`},
+2(it){const ci=FLOW.indexOf(it.status);return `<div class="l"><div class="crumb">${E(W.proj().name)} · ${it.type}</div><h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1><div class="lab">재현 절차·내용</div><div class="stepsv ed" contenteditable data-ed="steps">${E(it.steps)}</div><div class="lab">기록·메모</div>${feed(it)}</div>
+ <div class="r"><button class="x" data-close>✕</button><div><div class="lab">상태</div><div class="vs">${[...FLOW,'보류'].map((s,i)=>{const x=QA.STM[s];return `<button data-st="${s}" class="${s===it.status?'cur':i<ci&&s!=='보류'?'done':''}" style="--b:${x[1]};--c:${x[2]}"><i>${i<ci&&s!=='보류'?'✓':''}</i>${s}</button>`}).join('')}</div></div>
+ <dl class="kv"><dt>심각도</dt><dd>${['높음','보통','낮음'].map(v=>`<button class="sv${v===it.sev?' on':''}" data-sv="${v}" style="--v:${QA.SV[v]}">${v}</button>`).join('')}</dd><dt>담당</dt><dd>${W.av(it.who)} ${it.who||'<span class="muted">없음</span>'}</dd><dt>환경</dt><dd class="ed" contenteditable data-ed="env">${E(it.env)}</dd><dt>등록</dt><dd>${QA.rel(it.created)}</dd></dl>
+ <div class="acts"><button class="btn">🔗 링크</button><button class="btn">복사</button><button class="btn" style="color:#e5484d">삭제</button></div></div>`},
+3(it){return `<div class="d3"><div><div class="lab">재현 절차·내용</div><div class="stepsv ed" contenteditable data-ed="steps">${E(it.steps)}</div>${feed(it)}</div>
+ <div class="side3"><div class="row3"><b>상태</b>${QA.ST.map(s=>`<button class="chip" data-st="${s[0]}" style="${s[0]===it.status?`background:${s[1]};color:${s[2]};box-shadow:inset 0 0 0 1.5px ${s[2]}`:''}">${s[0]}</button>`).join('')}</div>
+ <div class="row3"><b>심각도</b>${['높음','보통','낮음'].map(v=>`<button class="chip" data-sv="${v}" style="${v===it.sev?`background:${QA.SV[v]};color:#fff`:''}">${v}</button>`).join('')}</div>
+ <div class="row3"><b>환경</b><span class="ed" contenteditable data-ed="env" style="padding:4px 6px">${E(it.env)||'—'}</span></div>
+ <div class="nx">${next(it)?`<button class="btn pri" data-st="${next(it)}">${next(it)} →</button>`:''}<button class="btn">🔗 링크</button><button class="btn" data-close>접기 ▲</button></div></div></div>`},
+4(it){const ci=FLOW.indexOf(it.status),L=W.list(),ix=L.indexOf(it);const when=s=>{if(s==='대기')return QA.rel(it.created);const e=(it.ev||[]).filter(x=>x.x.endsWith(s)).pop();return e?QA.rel(e.t):''};
+ return `<div class="d4"><div class="bc"><button data-close>← ${E(W.proj().name)}</button><span>이슈 ${ix+1} / ${L.length}</span><span class="sp"></span><span class="nav"><button data-go="-1">‹ 이전</button> <button data-go="1">다음 ›</button></span></div>
+ <h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1><div class="meta">${W.sev(it.sev)} ${it.sev} · ${it.type} · ${QA.rel(it.created)} 등록${it.status==='보류'?' · <b style="color:#b26a00">보류 중</b>':''}</div>
+ <div class="track">${FLOW.map((s,i)=>`<button data-st="${s}" class="${i<ci?'done':i===ci?'cur':''}"><i>${i<ci?'✓':i+1}</i><b>${s}</b><small>${i<=ci?when(s):''}</small></button>`).join('')}</div>
+ <div class="grid"><div><div class="card"><div class="lab">재현 절차·내용</div><div class="stepsv ed" contenteditable data-ed="steps" style="padding:0">${E(it.steps)}</div></div><div class="card"><div class="lab">기록·메모</div>${feed(it)}</div></div>
+ <div class="card"><dl class="kv"><dt>심각도</dt><dd>${['높음','보통','낮음'].map(v=>`<button class="sv${v===it.sev?' on':''}" data-sv="${v}" style="--v:${QA.SV[v]}">${v}</button>`).join('')}</dd><dt>담당</dt><dd>${W.av(it.who)} ${it.who||'<span class="muted">없음</span>'}</dd><dt>환경</dt><dd class="ed" contenteditable data-ed="env">${E(it.env)||'—'}</dd><dt>구분</dt><dd>${it.type}</dd></dl>
+ <div style="display:flex;gap:6px;margin-top:18px"><button class="btn" data-st="보류" style="flex:1">보류</button><button class="btn" style="flex:1">🔗 링크</button></div></div></div></div>`}};
+const render=()=>{if(!cur||!host)return;const el=D===1?host:D===2?host.firstElementChild:D===3?host.querySelector('td'):host;el.innerHTML=R[D](cur);bind(el,cur,render)};
+W.open=it=>{if(host&&cur===it&&D===3){close();return}if(host){host.remove();host=null}cur=it;W.cur=it;
+ if(D===1){host=document.createElement('aside');host.className='d1';document.body.appendChild(host)}
+ else if(D===2){host=document.createElement('div');host.className='d2w';host.innerHTML='<div class="d2"></div>';host.onmousedown=e=>{if(e.target===host)close()};document.body.appendChild(host)}
+ else if(D===3){const tr=document.querySelector(`tr[data-id="${it.id}"]`);document.querySelectorAll('tr.open').forEach(r=>r.classList.remove('open'));tr.classList.add('open');host=document.createElement('tr');host.className='xrow';host.innerHTML='<td colspan="5"></td>';tr.after(host)}
+ else{const w=document.querySelector('.wrap');w.hidden=true;host=document.createElement('div');w.after(host);host.onclick=null;
+  host.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const L=W.list(),n=L[L.indexOf(cur)+ +g.dataset.go];if(n){cur=n;W.cur=n;render();scrollTo(0,0)}})}
+ render()};
+W.on(soft=>{if(D===3&&host&&cur){const tr=document.querySelector(`tr[data-id="${cur.id}"]`);if(tr){tr.classList.add('open');host.remove();tr.after(host)}else close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&host)close()});
+const n=document.createElement('nav');n.className='sw3';n.innerHTML='<span>이슈 상세</span>'+[[1,'1 문서형 패널'],[2,'2 가운데 2단'],[3,'3 행 펼침'],[4,'4 전체 페이지']].map(([v,t])=>`<a href="?side=2&detail=${v}"${v===D?' class="on"':''}>${t}</a>`).join('');document.body.appendChild(n);
+setTimeout(()=>W.open(W.list()[0]),0);
+})();
