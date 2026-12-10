@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작업 화면 시안 C · 표 단순화</title>
-<link rel="stylesheet" href="work.css"><style>
+<link rel="stylesheet" href="work.css?v=20261210b"><style>
 .main{min-width:0;height:100vh;overflow:auto}
 .wrap{max-width:1080px;margin:0 auto;padding:26px 32px 100px}
 .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -35,7 +35,7 @@ tr.newr td{border-bottom:1px solid #eef0f3}
 <div class="bar" id="bar"></div>
 <table><colgroup><col><col style="width:120px"><col style="width:150px"><col style="width:110px"><col style="width:90px"></colgroup><thead><tr><th>이슈</th><th>상태</th><th>환경</th><th>담당</th><th>등록</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="foot">행을 누르면 상세 · 상태 배지를 누르면 바로 변경 · N 새 이슈</div></div></div></div><div class="ov" id="ov"></div><aside class="sheet" id="sh"></aside>
-<script src="data.js"></script><script src="work.js"></script><script src="side.js"></script><script src="detail.js"></script><script>
+<script src="data.js?v=20261210b"></script><script src="work.js?v=20261210b"></script><script src="side.js?v=20261210b"></script><script src="detail.js?v=20261210b"></script><script>
 let f='open',q='',who='';const F=[['open','열림',i=>QA.OPEN(i.status)],['대기','대기',i=>i.status==='대기'],['진행 중','진행 중',i=>i.status==='진행 중'],['수정 완료','검증 필요',i=>i.status==='수정 완료'],['closed','닫힘',i=>!QA.OPEN(i.status)]];
 function render(soft){const p=W.proj(),all=W.list();$('#pt').textContent=p.name;$('#pi').style.setProperty('--t',p.tint);$('#pi').innerHTML=`<img src="${p.img}" alt="">`;$('#own').textContent='담당 이준학 · 서버 동국대 다향관';
  const ws=[...new Set(all.map(i=>i.who).filter(Boolean))];

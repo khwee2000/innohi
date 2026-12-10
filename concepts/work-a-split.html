@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작업 화면 시안 A · 목록+상세</title>
-<link rel="stylesheet" href="work.css"><style>
+<link rel="stylesheet" href="work.css?v=20261210b"><style>
 .main{display:grid;grid-template-columns:minmax(340px,420px) 1fr;min-height:0;height:100vh}
 .lp{border-right:1px solid #eef0f3;display:flex;flex-direction:column;min-height:0}
 .lh{padding:18px 16px 10px;display:flex;flex-direction:column;gap:12px}
@@ -35,7 +35,7 @@
 <div class="tabs" id="tabs"></div>
 <form class="new" id="new"><b>+</b><input id="nt" placeholder="새 이슈 제목 쓰고 Enter"><span class="kbd">N</span></form>
 <div class="ls" id="ls"></div></section><section class="dp" id="dp"></section></div></div>
-<script src="data.js"></script><script src="work.js"></script><script>
+<script src="data.js?v=20261210b"></script><script src="work.js?v=20261210b"></script><script>
 let tab='open',q='',showClosed=false;
 const TABS=[['open','열림',i=>QA.OPEN(i.status)],['mine','내 담당',i=>i.who==='이준학'&&QA.OPEN(i.status)],['hot','높음',i=>i.sev==='높음'&&QA.OPEN(i.status)],['all','전체',()=>true]];
 function render(soft){const p=W.proj(),all=W.list();
