@@ -43,3 +43,12 @@ QA.SV={'높음':'#e5484d','보통':'#f59f00','낮음':'#adb5bd'};
 QA.OPEN=s=>s!=='재검증 통과'&&s!=='보류';
 QA.rel=t=>{const s=(Date.now()-t)/1000;return s<3600?Math.max(1,Math.round(s/60))+'분 전':s<86400?Math.round(s/3600)+'시간 전':Math.round(s/86400)+'일 전'};
 QA.esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 상세 시안용: 실제 QA 이슈 분량으로 채운 예시
+(()=>{const n=Date.now(),h=36e5,mn=6e4,it=QA.issues[0];Object.assign(it,{status:'진행 중',created:n-26*h,
+ steps:'1. 앱 실행 (자동 로그인 꺼 둔 상태)\n2. 테스트 계정 test03으로 로그인\n3. 로그인이 끝나면 홈 탭으로 이동\n4. 3초 기다림\n\n기대 결과: 오늘의 안부 카드와 어르신 목록이 보임\n실제 결과: 흰 화면만 보이고 아래 탭바도 사라짐. 앱을 껐다 켜면 정상\n\n로그인 API는 200으로 정상 응답. 홈 데이터 요청(/api/home)이 아예 안 나감.',
+ ver:'1.4.2 (빌드 218)',device:'iPhone 15 Pro',rate:'항상 (5번 중 5번)',account:'test03',
+ shots:[{cap:'홈 진입 직후',k:'blank'},{cap:'Xcode 콘솔',k:'log'},{cap:'정상일 때 (재실행 후)',k:'ok'}],
+ ev:[{t:n-25*h,x:'담당 → 이준학'},{t:n-24*h,x:'심각도 보통 → 높음'},{t:n-20*h,x:'대기 → 진행 중'}],
+ notes:[{who:'김민수',x:'iOS 17.2, 17.4 둘 다 재현돼요. 안드로이드는 정상이에요.',t:n-23*h},{who:'이준학',x:'로그인 직후 토큰 저장 전에 홈이 먼저 그려지는 것 같아요. 확인해 볼게요.',t:n-20*h},{who:'김민수',x:'test05 계정도 똑같아요. 신규 가입 계정만 그런지는 모르겠어요.',t:n-6*h},{who:'이준학',x:'원인 찾았어요. 토큰 저장을 await로 바꿔서 내일 빌드에 넣을게요.',t:n-2*h}]});
+ QA.issues[1].shots=[{cap:'업로드 실패 알림',k:'err'}];QA.issues[1].ver='1.4.2';QA.issues[1].rate='가끔 (5번 중 2번)';})();

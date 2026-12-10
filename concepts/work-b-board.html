@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>작업 화면 시안 B · 칸반 보드</title>
-<link rel="stylesheet" href="work.css?v=20261210b"><style>
+<link rel="stylesheet" href="work.css?v=20261210d"><style>
 .main{display:flex;flex-direction:column;min-width:0;height:100vh;background:#fafbfc}
 .hd{display:flex;align-items:center;gap:12px;padding:18px 24px 14px;background:#fff;border-bottom:1px solid #eef0f3;flex-wrap:wrap}
 .hd .i{width:36px;height:36px;border-radius:10px;background:var(--t);display:grid;place-items:center;overflow:hidden}.hd .i img{width:72%;height:72%;object-fit:contain}
@@ -35,7 +35,7 @@
 </style></head><body>
 <div class="app"><nav class="side"></nav><div class="main"><div class="hd"><span class="i" id="pi"></span><div><h1 id="pt"></h1><div class="sum" id="sum"></div></div><span class="sp"></span><div class="who" id="who"></div><label class="search">🔍<input id="q" placeholder="검색"></label></div>
 <div class="board" id="bd"></div></div></div><div class="ov" id="ov"></div><aside class="sheet" id="sh"></aside>
-<script src="data.js?v=20261210b"></script><script src="work.js?v=20261210b"></script><script>
+<script src="data.js?v=20261210d"></script><script src="work.js?v=20261210d"></script><script>
 let q='',who='';const COLS=['대기','진행 중','수정 완료','재검증 통과'];let adding=null;
 function render(soft){const p=W.proj(),all=W.list();$('#pt').textContent=p.name;$('#pi').style.setProperty('--t',p.tint);$('#pi').innerHTML=`<img src="${p.img}" alt="">`;
  const op=all.filter(i=>QA.OPEN(i.status));$('#sum').textContent=`열린 이슈 ${op.length} · 높음 ${op.filter(i=>i.sev==='높음').length} · 카드를 끌어서 상태를 바꿔요`;

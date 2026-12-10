@@ -40,3 +40,8 @@ W.detail=(el,it,{close}={})=>{if(!it){el.innerHTML='';return}
   if(t.closest('.cm .btn'))addN()};
  const ta=el.querySelector('.cm textarea'),addN=()=>{const x=ta.value.trim();if(!x)return;it.notes.push({who:'이준학',x,t:Date.now()});W.emit()};
  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();addN()}}};
+
+// 시안 막대 접기
+addEventListener('load',()=>{const b=document.createElement('button');b.textContent='시안 막대 숨기기';b.style.cssText='position:fixed;left:16px;bottom:18px;z-index:55;border:0;background:#fff;border-radius:10px;padding:8px 12px;font:700 12px Pretendard,system-ui;color:#6b7684;box-shadow:0 6px 18px -8px rgba(0,0,0,.3),0 0 0 1px #e5e8eb;cursor:pointer';
+ b.onclick=()=>{const h=document.body.classList.toggle('nosw');b.textContent=h?'시안 막대 보이기':'시안 막대 숨기기'};document.body.appendChild(b);
+ const st=document.createElement('style');st.textContent='body.nosw .sw,body.nosw .sw2,body.nosw .sw3{display:none}';document.head.appendChild(st)});
