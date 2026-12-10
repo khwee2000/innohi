@@ -78,6 +78,54 @@ tbody tr.open td{background:#eef5ff!important}
 .d4 .card+.card{margin-top:18px}
 .d4 .kv{display:grid;grid-template-columns:60px 1fr;gap:12px 8px;font-size:13.5px;align-items:center}.d4 .kv dt{color:#8b95a1;font-weight:600;font-size:12.5px}.d4 .kv dd{margin:0;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .d4 .kv .sv{border:0;border-radius:8px;padding:5px 9px;font:inherit;font-size:12px;font-weight:700;background:#f2f4f6;color:#6b7684}.d4 .kv .sv.on{background:var(--v);color:#fff}
+
+.d1.p5,.d1.p6,.d1.p8{width:min(620px,100%)}.d1.p7{width:min(760px,100%)}
+.d1 h3,.h6{font-size:12.5px;font-weight:800;color:#8b95a1;margin:0 0 10px}
+.sol{margin:0 0 4px;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.sol li{counter-increment:s;display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.55}
+.sol li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:7px;background:#f2f4f6;color:#4e5968;font-size:12px;font-weight:800;display:grid;place-items:center;transform:translateY(-1px)}
+.ea{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ea>div{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;font-weight:600}
+.ea span{display:block;font-size:11.5px;font-weight:800;margin-bottom:4px}
+.ea .exp{background:#eefaf2;color:#14532d}.ea .exp span{color:#1f8a4c}
+.ea .act{background:#fff0f0;color:#7f1d1d}.ea .act span{color:#e5484d}
+/* 5 facts */
+.p5 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#eef0f3;border-radius:14px;overflow:hidden;margin:0 0 26px;box-shadow:0 0 0 1px #eef0f3}
+.p5 .facts button{border:0;background:#fff;padding:11px 12px;text-align:left;font:inherit;display:flex;flex-direction:column;gap:4px;min-width:0}
+.p5 .facts button:hover{background:#f9fafb}
+.p5 .facts small{font-size:11px;color:#8b95a1;font-weight:700}
+.p5 .facts b{font-size:13.5px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p5 .facts .st{color:var(--c)}
+.p5 .sx{padding:18px 0;border-top:1px solid #f2f4f6}.p5 .sx p{margin:0;font-size:14px;line-height:1.7;color:#4e5968}
+/* 6 tabs */
+.p6 .sline{display:flex;align-items:center;gap:6px;font-size:13px;color:#4e5968;font-weight:600;margin:-4px 0 18px;flex-wrap:wrap}
+.tabs6{display:flex;gap:4px;border-bottom:1px solid #eef0f3;margin:0 -40px 20px;padding:0 40px}
+.tabs6 button{border:0;background:none;padding:10px 4px;margin-right:14px;font:inherit;font-weight:700;font-size:14px;color:#8b95a1;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs6 button.on{color:#191f28;border-bottom-color:#191f28}
+.p6 .h6{margin-top:20px}.p6 .h6:first-of-type{margin-top:0}
+/* 7 flow + aside */
+.g7{display:grid;grid-template-columns:1fr 190px;gap:28px;padding-right:24px!important}
+.flow7{display:flex;flex-direction:column;gap:0;margin:4px 0 30px;position:relative}
+.st7{display:flex;gap:12px;align-items:flex-start;padding:0 0 16px;position:relative;font-size:14.5px;line-height:1.5}
+.st7::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:#eef0f3}
+.st7:last-child::before{display:none}
+.st7 i{flex:none;width:28px;height:28px;border-radius:50%;background:#f2f4f6;color:#4e5968;font-style:normal;font-weight:800;font-size:12.5px;display:grid;place-items:center;position:relative;z-index:1}
+.st7 span{padding-top:3px}
+.st7.bad i{background:#e5484d;color:#fff}.st7.bad span{background:#fff0f0;border-radius:10px;padding:6px 10px;color:#7f1d1d;font-weight:600;margin-top:-3px}
+.st7.good i{background:#1f8a4c;color:#fff}.st7.good span{background:#eefaf2;border-radius:10px;padding:6px 10px;color:#14532d;font-weight:600;margin-top:-3px}
+.st7 b{font-size:11.5px;margin-right:6px}
+.a7{border-left:1px solid #f2f4f6;padding-left:20px;display:flex;flex-direction:column}
+.a7 .lab{margin:14px 0 6px}.a7 .lab:first-child{margin-top:8px}.a7 p{margin:0;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.big7{border:0;background:var(--b);color:var(--c);border-radius:12px;padding:10px 12px;font:inherit;font-weight:800;font-size:14px;text-align:left;box-shadow:inset 0 0 0 1.5px var(--c)}
+.seg7{display:flex;gap:3px}.seg7 button{flex:1;border:0;border-radius:8px;padding:6px 0;font:inherit;font-size:12px;font-weight:700;background:#f2f4f6;color:#8b95a1}.seg7 button.on{background:var(--v);color:#fff}
+/* 8 spec */
+.b8 .eyebrow{font-size:12.5px;color:#8b95a1;font-weight:600;display:flex;gap:8px;align-items:center;margin:4px 0 4px}
+.spec{margin:6px 0 0;border-top:1px solid #f2f4f6}
+.r8{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #f2f4f6;align-items:baseline}
+.r8 dt{font-size:13px;font-weight:800;color:#8b95a1}
+.r8 dd{margin:0;font-size:14.5px;line-height:1.6;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r8 dd .sol{width:100%}
+.good8{color:#1f8a4c;font-weight:700}.bad8{color:#e5484d;font-weight:700}
 `;document.head.appendChild(css);
 const E=QA.esc,FLOW=['대기','진행 중','수정 완료','재검증 통과'];
 const feed=it=>{const ev=[{t:it.created,h:`<li class="ev">등록됨 · ${QA.rel(it.created)}</li>`},...(it.ev||[]).map(e=>({t:e.t,h:`<li class="ev">상태 ${e.x} · ${QA.rel(e.t)}</li>`})),...it.notes.map(n=>({t:n.t,h:`<li>${W.av(n.who)}<div class="bub"><b>${n.who}</b><time>${QA.rel(n.t)}</time><br>${E(n.x)}</div></li>`}))].sort((a,b)=>a.t-b.t);return `<ul class="feed">${ev.map(e=>e.h).join('')}</ul><div class="cbox"><textarea placeholder="메모 남기기 · Enter" rows="1" data-note></textarea><button class="btn pri" data-note-add>추가</button></div>`};
@@ -86,7 +134,7 @@ const bind=(root,it,rerender)=>{
  root.querySelectorAll('[data-ed]').forEach(el=>{el.oninput=()=>{it[el.dataset.ed]=el.innerText;W.emit(1)}});
  const ta=root.querySelector('[data-note]');const add=()=>{const x=ta.value.trim();if(!x)return;it.notes.push({who:'이준학',x,t:Date.now()});rerender();W.emit(1)};
  if(ta)ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();add()}};
- root.onclick=e=>{const t=e.target;if(t.closest('[data-note-add]'))return add();
+ root.onclick=e=>{const t=e.target;const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;rerender();return}if(t.closest('[data-note-add]'))return add();
   const st=t.closest('[data-st]');if(st){W.setStatus(it,st.dataset.st);rerender();return}
   const sv=t.closest('[data-sv]');if(sv){it.sev=sv.dataset.sv;rerender();W.emit(1);return}
   const ch=t.closest('[data-cycle]');if(ch){const k=ch.dataset.cycle,o=k==='sev'?['높음','보통','낮음']:k==='type'?['버그','개선','테스트 케이스']:QA.ST.map(s=>s[0]);it[k]=o[(o.indexOf(it[k])+1)%o.length];if(k==='status'){(it.ev=it.ev||[]).push({t:Date.now(),x:'→ '+it.status})}rerender();W.emit(1);return}
@@ -117,9 +165,31 @@ const R={
  <div class="grid"><div><div class="card"><div class="lab">재현 절차·내용</div><div class="stepsv ed" contenteditable data-ed="steps" style="padding:0">${E(it.steps)}</div></div><div class="card"><div class="lab">기록·메모</div>${feed(it)}</div></div>
  <div class="card"><dl class="kv"><dt>심각도</dt><dd>${['높음','보통','낮음'].map(v=>`<button class="sv${v===it.sev?' on':''}" data-sv="${v}" style="--v:${QA.SV[v]}">${v}</button>`).join('')}</dd><dt>담당</dt><dd>${W.av(it.who)} ${it.who||'<span class="muted">없음</span>'}</dd><dt>환경</dt><dd class="ed" contenteditable data-ed="env">${E(it.env)||'—'}</dd><dt>구분</dt><dd>${it.type}</dd></dl>
  <div style="display:flex;gap:6px;margin-top:18px"><button class="btn" data-st="보류" style="flex:1">보류</button><button class="btn" style="flex:1">🔗 링크</button></div></div></div></div>`}};
-const render=()=>{if(!cur||!host)return;const el=D===1?host:D===2?host.firstElementChild:D===3?host.querySelector('td'):host;el.innerHTML=R[D](cur);bind(el,cur,render)};
+
+const parse=t=>{const o={steps:[],exp:'',act:'',etc:[]};String(t||'').split('\n').forEach(l=>{const x=l.trim();if(!x)return;let m;if(m=x.match(/^\d+[.)]\s*(.*)/))o.steps.push(m[1]);else if(m=x.match(/^기대\s*결과\s*[:：]\s*(.*)/))o.exp=m[1];else if(m=x.match(/^실제\s*결과\s*[:：]\s*(.*)/))o.act=m[1];else o.etc.push(x)});return o};
+const top=it=>`<div class="top"><span>${E(W.proj().name)} / 이슈</span><span class="sp"></span><button title="링크">🔗</button><button title="더보기">⋯</button><button data-close title="닫기">✕</button></div>`;
+const nb=it=>`<div class="nextbar"><span class="muted" style="font-size:12.5px">고치면 바로 저장돼요</span><span class="sp"></span>${next(it)?`<button class="btn pri" data-st="${next(it)}">'${next(it)}'(으)로 넘기기 →</button>`:''}</div>`;
+const stepsOl=o=>o.steps.length?`<ol class="sol">${o.steps.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:'<p class="muted">재현 절차가 없어요</p>';
+const ea=o=>`<div class="ea"><div class="exp"><span>기대 결과</span>${E(o.exp)||'—'}</div><div class="act"><span>실제 결과</span>${E(o.act)||'—'}</div></div>`;
+let tab='c';
+R[5]=it=>{const o=parse(it.steps),x=QA.STM[it.status];return top(it)+`<div class="bd"><h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1>
+ <div class="facts"><button data-cycle="status" style="--b:${x[1]};--c:${x[2]}"><small>상태</small><b class="st">${it.status} ▾</b></button><button data-cycle="sev"><small>심각도</small><b>${W.sev(it.sev)} ${it.sev}</b></button><button><small>담당</small><b>${W.av(it.who)} ${it.who||'없음'}</b></button><button><small>환경</small><b>${E(it.env)||'—'}</b></button></div>
+ <section class="sx"><h3>① 재현 절차</h3>${stepsOl(o)}</section><section class="sx"><h3>② 결과</h3>${ea(o)}</section>${o.etc.length?`<section class="sx"><h3>참고</h3><p>${o.etc.map(E).join('<br>')}</p></section>`:''}
+ <section class="sx"><h3>기록·메모</h3>${feed(it)}</section></div>`+nb(it)};
+R[6]=it=>{const o=parse(it.steps),x=QA.STM[it.status],n=it.notes.length;return top(it)+`<div class="bd"><h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1>
+ <div class="sline"><span class="pill" style="--b:${x[1]};--c:${x[2]}">${it.status}</span>${W.sev(it.sev)}<span>${it.sev}</span><span class="muted">·</span>${W.av(it.who)}<span>${it.who||'담당 없음'}</span><span class="muted">· ${QA.rel(it.created)}</span></div>
+ <div class="tabs6">${[['c','내용'],['n','기록·메모 '+(n||'')],['i','정보']].map(([k,t])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${t}</button>`).join('')}</div>
+ ${tab==='c'?`<h3 class="h6">재현 절차</h3>${stepsOl(o)}<h3 class="h6">결과</h3>${ea(o)}`:tab==='n'?feed(it):`<dl class="props"><dt>상태</dt><dd>${QA.ST.map(s=>`<button class="chip" data-st="${s[0]}" style="${s[0]===it.status?`background:${s[1]};color:${s[2]};box-shadow:inset 0 0 0 1.5px ${s[2]}`:''}">${s[0]}</button>`).join('')}</dd><dt>심각도</dt><dd>${['높음','보통','낮음'].map(v=>`<button class="chip" data-sv="${v}" style="${v===it.sev?`background:${QA.SV[v]};color:#fff`:''}">${v}</button>`).join('')}</dd><dt>담당</dt><dd>${W.av(it.who)} ${it.who||'없음'}</dd><dt>환경</dt><dd class="ed" contenteditable data-ed="env">${E(it.env)}</dd><dt>구분</dt><dd>${it.type}</dd><dt>등록</dt><dd>${QA.rel(it.created)}</dd></dl>`}</div>`+nb(it)};
+R[7]=it=>{const o=parse(it.steps),x=QA.STM[it.status];return top(it)+`<div class="bd g7"><div class="m7"><h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1>
+ <div class="flow7">${o.steps.map((s,i)=>`<div class="st7"><i>${i+1}</i><span>${E(s)}</span></div>`).join('')}<div class="st7 bad"><i>!</i><span><b>실제</b> ${E(o.act)||'—'}</span></div><div class="st7 good"><i>✓</i><span><b>기대</b> ${E(o.exp)||'—'}</span></div></div>
+ <h3 class="h6">기록·메모</h3>${feed(it)}</div>
+ <aside class="a7"><div class="lab">상태</div><button class="big7" data-cycle="status" style="--b:${x[1]};--c:${x[2]}">${it.status} ▾</button><div class="lab">심각도</div><div class="seg7">${['높음','보통','낮음'].map(v=>`<button data-sv="${v}" class="${v===it.sev?'on':''}" style="--v:${QA.SV[v]}">${v}</button>`).join('')}</div><div class="lab">담당</div><p>${W.av(it.who)} ${it.who||'없음'}</p><div class="lab">환경</div><p class="ed" contenteditable data-ed="env">${E(it.env)||'—'}</p><div class="lab">구분</div><p>${it.type}</p><div class="lab">등록</div><p>${QA.rel(it.created)}</p></aside></div>`+nb(it)};
+R[8]=it=>{const o=parse(it.steps),x=QA.STM[it.status];const row=(k,v,ed)=>`<div class="r8"><dt>${k}</dt><dd${ed?` class="ed" contenteditable data-ed="${ed}"`:''}>${v}</dd></div>`;return top(it)+`<div class="bd b8"><div class="eyebrow"><span class="pill" style="--b:${x[1]};--c:${x[2]}">${it.status}</span> ${it.type} · ${QA.rel(it.created)} 등록</div><h1 class="ed" contenteditable data-ed="title">${E(it.title)}</h1>
+ <dl class="spec">${row('어디서',E(it.env)||'—','env')}${row('누가',`${W.av(it.who)} ${it.who||'담당 없음'}`)}${row('얼마나',`${W.sev(it.sev)} ${it.sev}`)}${row('어떻게',stepsOl(o))}${row('기대',`<span class="good8">${E(o.exp)||'—'}</span>`)}${row('실제',`<span class="bad8">${E(o.act)||'—'}</span>`)}</dl>
+ <h3 class="h6" style="margin-top:28px">기록·메모</h3>${feed(it)}</div>`+nb(it)};
+const render=()=>{if(!cur||!host)return;const el=(D===1||D>=5)?host:D===2?host.firstElementChild:D===3?host.querySelector('td'):host;el.innerHTML=R[D](cur);bind(el,cur,render)};
 W.open=it=>{if(host&&cur===it&&D===3){close();return}if(host){host.remove();host=null}cur=it;W.cur=it;
- if(D===1){host=document.createElement('aside');host.className='d1';document.body.appendChild(host)}
+ if(D===1||D>=5){host=document.createElement('aside');host.className='d1 p'+D;document.body.appendChild(host)}
  else if(D===2){host=document.createElement('div');host.className='d2w';host.innerHTML='<div class="d2"></div>';host.onmousedown=e=>{if(e.target===host)close()};document.body.appendChild(host)}
  else if(D===3){const tr=document.querySelector(`tr[data-id="${it.id}"]`);document.querySelectorAll('tr.open').forEach(r=>r.classList.remove('open'));tr.classList.add('open');host=document.createElement('tr');host.className='xrow';host.innerHTML='<td colspan="5"></td>';tr.after(host)}
  else{const w=document.querySelector('.wrap');w.hidden=true;host=document.createElement('div');w.after(host);host.onclick=null;
@@ -127,6 +197,6 @@ W.open=it=>{if(host&&cur===it&&D===3){close();return}if(host){host.remove();host
  render()};
 W.on(soft=>{if(D===3&&host&&cur){const tr=document.querySelector(`tr[data-id="${cur.id}"]`);if(tr){tr.classList.add('open');host.remove();tr.after(host)}else close()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&host)close()});
-const n=document.createElement('nav');n.className='sw3';n.innerHTML='<span>이슈 상세</span>'+[[1,'1 문서형 패널'],[2,'2 가운데 2단'],[3,'3 행 펼침'],[4,'4 전체 페이지']].map(([v,t])=>`<a href="?side=2&detail=${v}"${v===D?' class="on"':''}>${t}</a>`).join('');document.body.appendChild(n);
+const n=document.createElement('nav');n.className='sw3';n.innerHTML=D>=5?'<span>문서형 패널 구조</span>'+[[5,'A 요약칸+섹션'],[6,'B 탭'],[7,'C 단계 흐름+옆 정보'],[8,'D 명세표']].map(([v,t])=>`<a href="?side=2&detail=${v}"${v===D?' class="on"':''}>${t}</a>`).join(''):'<span>이슈 상세</span>'+[[1,'1 문서형 패널'],[2,'2 가운데 2단'],[3,'3 행 펼침'],[4,'4 전체 페이지']].map(([v,t])=>`<a href="?side=2&detail=${v}"${v===D?' class="on"':''}>${t}</a>`).join('');document.body.appendChild(n);
 setTimeout(()=>W.open(W.list()[0]),0);
 })();
